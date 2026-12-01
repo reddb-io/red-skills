@@ -14,6 +14,9 @@ index of the existing marketplace skills. The pilot compares one [Work entry poi
 with eight individually selectable skills. Both use the session's tools and an authenticated
 GitHub connector or `gh` for GitHub operations.
 
+Either setup can add [council](skills/council/SKILL.md). Copy `skills/council`
+into the same skills folder and ask “chama o council pra essa decisão”.
+
 For the single-entry option, copy `skills/work` with its references. For the
 split option, copy the eight named directories in the catalog to the same host's
 skills folder. To pilot one in a project, copy only the desired directory. Recopy

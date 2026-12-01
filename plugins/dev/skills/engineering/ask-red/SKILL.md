@@ -26,6 +26,8 @@ and opening, reviewing and following a PR use `open-pr`, `review-pr` and
 change use `decide`, `diagnose` and `prove`. A PR number alone does not choose the route.
 Use `prove` to reproduce behavior, `review-pr` for findings on the diff, and
 `ready-pr` to follow checks or feedback through the requested PR state.
+An explicit request to convene the council on a decision or PR uses the optional
+`council` skill when installed. It reports which providers actually participated.
 The marketplace README links the flat catalog and standalone installation.
 The working modes below apply to the runtime-backed marketplace.
 

@@ -15,6 +15,8 @@ The revamp has two candidates. A is [work](work/SKILL.md), the single entry poin
 
 Each pilot entry works independently. “Implement #42 and open a PR” uses `build` then `open-pr`, passing the evidence once. “Só rascunha a issue” ends with the draft. The links in the last column locate specialized instructions for maintainers comparing the two catalogs.
 
+Either pilot can also install [council](council/SKILL.md). “Chama o council para avaliar esse PR” requests independent assessments from three providers. The same request can concern a design decision before a diff exists.
+
 ## Existing marketplace skills, A–Z
 
 - [adr-editor](../plugins/dev/skills/engineering/adr-editor/SKILL.md) · dev
