@@ -15,6 +15,12 @@ The revamp has two candidates. A is [work](work/SKILL.md), the single entry poin
 
 Each pilot entry works independently. “Implement #42 and open a PR” uses `build` then `open-pr`, passing the evidence once. “Só rascunha a issue” ends with the draft. The links in the last column locate specialized instructions for maintainers comparing the two catalogs.
 
+For “pega a #42 e resolve esse crash”, read the issue and latest comments. A symptom, reproduction steps or a hypothesis points to `diagnose`. A correction already chosen in the issue points to `build`. Either route can deliver the requested fix.
+
+The pilot project's `AGENTS.md` uses this instruction for issue-based work.
+
+> Em tarefas de uma issue, leia a issue primeiro. Se houver uma skill do projeto que corresponda ao trabalho descrito nela, carregue essa skill antes de editar.
+
 Either pilot can also install [council](council/SKILL.md). “Chama o council para avaliar esse PR” requests independent assessments from three providers. The same request can concern a design decision before a diff exists.
 
 ## Existing marketplace skills, A–Z

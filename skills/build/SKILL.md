@@ -1,11 +1,11 @@
 ---
 name: build
-description: "Use when the user asks to implement an agreed change or work an existing issue, e.g. “pega a #42 e implementa”, “faz essa feature” or “build this”."
+description: "Implement a change the conversation or issue already defines. Use for a feature with agreed behavior or a bug with a chosen correction, e.g. “faz como combinamos no ticket” or “ship the fix described in the issue”."
 ---
 
 # Implement a change
 
-For an issue, read its body, latest comments, links and acceptance criteria in the correct repository. Check whether someone is already working on it or has a PR. For an agreed local change, start from the behavior described in the conversation.
+For an issue, read its body, latest comments, links and acceptance criteria in the correct repository. If it only describes a failure and its expected behavior, start by reproducing it and isolating the cause (`diagnose` when installed). For a defined change, check whether someone is already working on it or has a PR. For an agreed local change, start from the behavior described in the conversation.
 
 For a reproducible bug, capture the failing behavior before changing it when practical. Implement the agreed slice, exercise the user’s entry point and review the resulting diff against the issue criteria. Report the change, evidence and any outstanding criterion.
 

@@ -20,10 +20,11 @@ If the operator asks for the **Work workflow** in their current Claude Code, Cod
 session, select the separately installed `work` skill. It takes an idea, issue,
 failure or PR through the endpoint named in the request using the host's own tools.
 For the split pilot, match the requested action to the corresponding installed skill.
-Issue drafting or filing uses `issue`, implementing an issue uses `build`,
+Issue drafting or filing uses `issue`, implementing a defined change uses `build`,
 and opening, reviewing and following a PR use `open-pr`, `review-pr` and
 `ready-pr` respectively. Design, troubleshooting and checking an existing
 change use `decide`, `diagnose` and `prove`. A PR number alone does not choose the route.
+For a crash in a numbered issue, read the ticket and latest comments. A symptom or unconfirmed hypothesis calls for `diagnose`. An agreed correction calls for `build`.
 Use `prove` to reproduce behavior, `review-pr` for findings on the diff, and
 `ready-pr` to follow checks or feedback through the requested PR state.
 An explicit request to convene the council on a decision or PR uses the optional
