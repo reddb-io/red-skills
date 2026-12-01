@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Ask Red
 
-You do not need to remember every RedSkills command. Ask the router.
+Use `/ask-red` to choose the next step when the operator asks which workflow fits.
 
 A **flow** is a path through skills, not a single command. RedSkills has one
 default lane, one exception lane, and several on-ramps that feed those lanes.
@@ -15,6 +15,22 @@ default lane, one exception lane, and several on-ramps that feed those lanes.
 <what-to-do>
 
 ## 1. Classify The Situation
+
+For the default Dev plugin in Claude Code, Codex or Redcode, match the requested result to the installed skill.
+Issue drafting or filing uses `issue`, implementing a defined change uses `build`,
+and opening, reviewing and following a PR use `open-pr`, `review-pr` and
+`ready-pr` respectively. Design, troubleshooting and checking an existing
+change use `decide`, `diagnose` and `prove`. A PR number alone does not choose the route.
+Revisiting a past decision in the daily profile uses `decide`. Updating what was agreed for a ticket uses `issue`. Reserve the marketplace's `/adr-editor` for explicit maintenance of the legacy ADR collection.
+For a crash in a numbered issue, choose from the ticket and latest comments before inspecting the implementation. An unexplained symptom or hypothesis calls for `diagnose`. An agreed correction stays in `build` through the regression check. Reopen investigation if the observed behavior contradicts the accepted explanation or the original failure persists.
+Use `prove` to reproduce behavior, `review-pr` for findings on the diff, and
+`ready-pr` to follow checks or feedback through the requested PR state.
+An explicit request to convene the council on a decision or PR uses the optional
+`council` skill when installed. It reports which providers actually participated.
+The marketplace README links the flat catalog and standalone installation. The old
+single-entry `work` experiment is in quarantine. Route an explicit Work workflow
+request there only in a session where the operator installed that experiment.
+The working modes below apply to the Redskilled operator profile. Its commands can be exposed with the legacy installation documented in the marketplace README.
 
 **Route by repository ownership.** Skills and marketplace content belong to
 `reddb-io/red-skills`; software, hooks, MCPs, apps and package publication belong
@@ -63,11 +79,11 @@ back into `/start`, `/to-spec`, `/to-tickets`, `/afk`, or `/hitl`.
 - **Writing or editing an agent-read document** -> `/writing-for-agents`,
   including a `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, or reference reached through
   a context pointer.
-- **Operations state** -> `/dashboard`, `/daily-review`, `/red-gains`, `/audit-skills`, or
-  `/context` depending on whether the question is queue health, period review,
-  rsp usage gains, skill quality, or repository context. For operational
-  troubleshooting, route to the owning reference: `/afk`, `/go`, `/hitl`, or
-  rsp.
+- **Operational reports** → for a period report (`/daily-review`) or skill scorecard
+  (`/audit-skills`), explain that the corresponding MCP routes refuse calls in
+  this runtime. Check [tool availability](../afk/MCP.md#which-tools-answer-today-4113)
+  before routing other operational reports. For rsp usage use `/red-gains`, and
+  for repository context use `/context`.
 - **Host daemon status, provisioning, policy, or lifecycle** -> `/redskilled`.
   It reads the daemon's socket, version, registrations, Workers, ceilings, and
   setting origins; provisions the daemon-owned home; edits host policy; and
@@ -90,20 +106,7 @@ back into `/start`, `/to-spec`, `/to-tickets`, `/afk`, or `/hitl`.
   published engine into the stable cache path and re-points a standing
   registration in one operation; no separate plugin name, version lookup, or
   re-registration is required.
-- **Operating project execution** -> the `rs_dev` MCP, not a shell command.
-  Call its `help` tool first and follow the pasteable next action it derives
-  from live host state; it is the sole runtime source of execution choreography
-  (ADR 0134). The `rs_dev` MCP is a thin, stateless ACP client of
-  **redskilled** (ADR 0147 rule 2); the daemon owns Project control state,
-  GitHub access, and Worker supervision, while generic ACP core retains the same
-  workflow without typed RedSkills extensions. Use the ACP-projected response
-  for project workflow truth and `/redskilled` for host process/budget truth.
-  `/afk` and `/go` are clients of that canonical interface. The
-  tool protocol is `plugins/dev/skills/engineering/afk/MCP.md`, which names the
-  verbs that answer today (the four control verbs plus demand-form
-  `worker_dispatch`) and marks every tool that refuses pending #4113. Repo owners tune worker-slot
-  throughput through `/afk` config: `afk.landing.wait` chooses release after
-  merge, green CI, or PR-open; route that choice to the AFK config reference.
+- **Operating project execution** → `/afk` for the tracked queue, `/go` for a single approved demand. Both use the `rs_dev` MCP. Check availability in [the AFK tool table](../afk/MCP.md#which-tools-answer-today-4113). Use `status` or `project_status` for a read of the current project. Route host process and budget questions to `/redskilled`.
   A merge-queue ejection, or a clean fleet PR found outside the queue, belongs
   to AFK's automatic `current.kind=repair` Worker lane; route to `/hitl` only
   after that lane attaches a genuinely semantic queue failure to the owning
@@ -160,125 +163,23 @@ Next handoff: <what must be true before the next command>
 
 <supporting-info>
 
-## Coverage Inventory
+## Where to look for an operational detail
 
-The router must mention every published dev skill so `/red-doctor` can flag drift:
-`/afk`, `/ask-red`, `/guard-process-birth`, `/guard-serialization`, `/go`, `/manager`, `/wayfinder`, `/model-tier-policy`, `/curate`,
-`/context`, `/daily-review`, `/dashboard`, `/audit-skills`, `/diagnose`,
-`/ground-truth`, `/red-doctor`, `/adr-editor`, `/start`, `/triage`, `/hitl`,
-`/report-bug`, `/retake`, `/improve-codebase-architecture`,
-`/red-setup`, `/red-gains`, `/red-statusline`, `/implement`, `/tdd`, `/to-tickets`,
-`/redskilled`, `/to-spec`, `/zoom-out`, `/prototype`, `/verify`, `/code-review`,
-`/resolving-merge-conflicts`, `/branch-lock`, `/git-guardrails-claude-code`,
-`/migrate-to-shoehorn`, `/setup-pre-commit`, `/research`, `/ff`, `/reflect`,
-`/how`, `/what`, `/unslop`, `/to-questionnaire`, `/handoff`, `/writing-for-agents`, `/wizard`.
+| Question | Owner and reference |
+| --- | --- |
+| Which calls control the queue (`drain`, `project_stop`), dispatch a demand (`worker_dispatch`), reset a project (`project_reset`), or access standing orders (`standing_orders_show`, `standing_orders_append`)? | `/afk` → `plugins/dev/skills/engineering/afk/MCP.md`. The table records availability per verb. |
+| When does a worker slot release? Which standing runner and target, validation moments, appraisal floor or review policy apply? | `/afk` → `plugins/dev/skills/engineering/afk/docs/CONFIG.md`. For worker instructions and GitHub reads, use `afk/docs/HANDOFF.md` and `afk/AGENT-PROMPT.md`. |
+| Where do a parked ticket, landing handoff, repeated verdict failure or after-fork reversion go? | `/afk` → `afk/SKILL.md` and its troubleshooting guide below. A human decision belongs to `/hitl`. |
+| Which model tier, tag scope, verification label or release convention should the repo adopt? | `/red-setup` → `plugins/dev/skills/engineering/red-setup/INTERVIEW.md`, `red-setup/triage-labels.md` and `plugins/dev/skills/engineering/red-setup/config-template.yaml`. The `release.*` contract and Version surfaces are covered in `red-setup/WORKFLOWS.md`. |
+| Why was a one-off worker held or why did it fail to boot? | `/go` owns interactive admission and its troubleshooting guide covers disposable boot failures. |
+| How does the terminal display daemon state? | `/red-statusline` → `red-statusline/HOST-NOTES.md`. |
 
-The LLM Wiki routes ship with the `memory` plugin as `/memory:wiki-init` and
-`/memory:wiki`, not with `dev`, so they stay out of this inventory.
+Implementation paths below are in the sibling `reddb-io/redskilled` checkout:
 
-Capability references registered by owner:
-ACP credential-budget observations (Project clients receive only their bound
-profile; explicit host administration receives all configured profiles and
-pools; warning and density policy stays daemon-owned) -> `/redskilled` and
-`apps/redskilled/src/acp-budget.ts`;
-`rs_dev` MCP (the canonical project interface; four control verbs answer today —
-`drain`, `status`, `project_status`, `project_stop` — plus `worker_dispatch`,
-which serves demand-form dispatches through the daemon's `_redskills/go_dispatch`;
-every other tool, `help` and `project_reset` included, refuses by name pending
-#4113 because no `_redskills/*` daemon method serves it; a refusal is the verb
-being unimplemented, never a daemon, socket, capacity or version-skew fault) ->
-`plugins/dev/skills/engineering/afk/MCP.md`;
-Worker GitHub publication (credential-free Workers request authenticated fetch,
-push, pull-request, and Issue operations through project-scoped ACP; redskilled
-serializes mutations through its durable outbox, so there is no direct `gh` or
-authenticated Git fallback route; after publication, the Worker hands a pull
-request to `_redskills/github_custody_handoff` and ends, while the gateway keeps
-the single durable owner and `_redskills/project_status` exposes its last tick,
-forge state, next action, terminal outcome, or bounded inert-custodian fault) ->
-`apps/redskilled/src/github-gateway.ts` and `apps/redskilled/src/acp-github.ts`;
-ACP Project adapter lifecycle (generic core and typed `_redskills/*` parity,
-ordered updates, permissions and cancellation, with MCP/CLI adapters owning no
-durable Project state, GitHub client, Worker birth, or private daemon protocol;
-Project status carries daemon-projected drain intent, dated queue posture,
-Project Worker summaries, and request-lane adapter health, preserving stale and
-unknown markers for stateless host sidebars) ->
-`apps/redskilled/src/acp-client.ts`, `apps/plugin-dev/src/project-acp-adapter.ts`, and
-`plugins/dev/skills/engineering/afk/MCP.md`;
-`rs_dev` tool routing (every published tool declares a control call, a named
-`_redskills/*` method, or a declared absence; an unserved tool refuses by name
-rather than degrading to a Worker prompt that returns an empty envelope, and the
-unserved list only ever shrinks) ->
-`apps/plugin-dev/src/core/mcp-tool-routing.ts` and
-`plugins/dev/skills/engineering/afk/MCP.md`;
-`/afk` landing-tail throughput (`afk.landing.wait`) ->
-`plugins/dev/skills/engineering/afk/docs/CONFIG.md`;
-`/afk` standing drain policy (`plugins.dev.afk.standing.{runner,target}`), including
-MCP-session auto-registration and daemon recovery ->
-`plugins/dev/skills/engineering/afk/docs/CONFIG.md` and
-`plugins/dev/skills/engineering/afk/MCP.md`;
-`/afk` standing orders (`plugins.dev.afk.standing_orders.enabled`, the durable
-`.red/STANDING-ORDERS.md`, and the `standing_orders_show` / `standing_orders_append`
-register), emitted verbatim as the handoff's `<standing-orders>` section and named
-by the exit protocol's authority sentence ->
-`plugins/dev/skills/engineering/afk/docs/CONFIG.md`,
-`plugins/dev/skills/engineering/afk/docs/HANDOFF.md`,
-`plugins/dev/skills/engineering/afk/AGENT-PROMPT.md`, and
-`plugins/dev/skills/engineering/afk/MCP.md`;
-`/afk` local validation authority (experimental `plugins.dev.afk.validation.preflight`
-plus the `iteration`, `post_done`, and `landing` moments) ->
-`plugins/dev/skills/engineering/afk/docs/CONFIG.md`;
-`/afk` Appraisal promotion (`plugins.dev.review.appraisal_floor`, advisory `off`
-or a blocking 0–1 floor) ->
-`plugins/dev/skills/engineering/afk/docs/CONFIG.md`;
-`/afk` adversarial review as the fail-closed verifier (`plugins.dev.review.enabled`
-default on, `plugins.dev.review.mode` `blocking` | `advisory`) ->
-`plugins/dev/skills/engineering/afk/docs/CONFIG.md`;
-`/afk` inner-agent GitHub reads (explicit `gh api` REST forms for issues, pull
-requests, and check runs) -> `plugins/dev/skills/engineering/afk/AGENT-PROMPT.md`;
-Path briefs across Claude Code, Codex, and OpenCode (automatic first-touch
-injection from a skill's `paths:` frontmatter, once per session per skill) ->
-`scripts/lib/path-briefs.mjs`, `apps/plugin-dev/src/core/path-brief-hook.ts`,
-`plugins/dev/hooks/{claude,codex}.hooks.json`, and
-`apps/host-opencode/src/hooks-to-events.ts`;
-`/afk` task-class runner routes (`plugins.dev.afk.routes.{validate,simple,complex,think}`),
-their override precedence, and `/red-setup` interview ->
-`plugins/dev/skills/engineering/red-setup/INTERVIEW.md` and
-`plugins/dev/skills/engineering/afk/docs/CONFIG.md`;
-`/red-setup` Release standard (`release.*` contract, including the detect–propose–confirm
-pass over Version surfaces, the `RELEASE_PAT` triggering-push prerequisite, and the
-scheduled Version-PR wait signal that separates approval-held runs, never-started
-required contexts, and harmless strict-base lag) ->
-`plugins/dev/skills/engineering/red-setup/INTERVIEW.md`,
-`plugins/dev/skills/engineering/red-setup/config-template.yaml`, and
-`plugins/dev/skills/engineering/red-setup/WORKFLOWS.md`;
-`/afk` ADR 0136 ownership (Landing hands native intent to redskilled's
-gateway-owned Queue Custodian and ends, Verdict has no classification hook, and the Park exposes one
-authority-parameterized requeue door whose HITL repair projects labels from the
-authoritative blocker body) ->
-`plugins/dev/skills/engineering/afk/SKILL.md` and
-`plugins/dev/skills/engineering/hitl/TROUBLESHOOTING.md`;
-`/afk` Verdict policy (one capped environment ledger, repeated-signature park,
-concrete branch evidence outranking duration, and the declared fallback for
-evidence-free sub-second failures beside Validation moments) ->
-`plugins/dev/skills/engineering/afk/TROUBLESHOOTING.md` and
-`plugins/dev/skills/engineering/afk/docs/CONFIG.md`;
-`/afk` after-fork reversion/test-line intent finding
-(`red.afk.branch-reversion.v1`, with its pasteable restoration repair) ->
-`plugins/dev/skills/engineering/afk/TROUBLESHOOTING.md`;
-`/go` interactive admission (`REDSKILLED_INTERACTIVE_RESERVATION`) ->
-`plugins/dev/skills/engineering/go/SKILL.md`;
-`/go` disposable boot-failure diagnosis and its 30-day local retention ->
-`plugins/dev/skills/engineering/go/TROUBLESHOOTING.md`;
-the host view a terminal can read (the `redskilled` daemon's `dashboard`
-command, and the `statusline` line it shares a render with) ->
-`plugins/dev/skills/engineering/red-statusline/HOST-NOTES.md`;
-engine delivery repair (the `reconcile-engine` dev CLI subcommand) ->
-`apps/plugin-dev/src/runtime/reconcile-engine.ts`;
-territory scoping (`tag:<value>` labels, `/afk --tags`/`--user`) ->
-`plugins/dev/skills/engineering/red-setup/triage-labels.md`;
-the verification bar a Ticket's land requires (`verify:<value>` labels,
-ADR 0156 §2) ->
-`plugins/dev/skills/engineering/red-setup/triage-labels.md`.
+- **Host budgets and GitHub custody** → `apps/redskilled/src/acp-budget.ts`, `apps/redskilled/src/github-gateway.ts` and `apps/redskilled/src/acp-github.ts`.
+- **Project adapters and tool routing** → `apps/redskilled/src/acp-client.ts`, `apps/plugin-dev/src/project-acp-adapter.ts` and `apps/plugin-dev/src/core/mcp-tool-routing.ts`.
+- **Path-triggered briefs** → `scripts/lib/path-briefs.mjs`, `apps/plugin-dev/src/core/path-brief-hook.ts` and `apps/host-opencode/src/hooks-to-events.ts`. Hook declarations live in this content repo under `plugins/dev/hooks/`.
+- **Engine reconciliation** → `apps/plugin-dev/src/runtime/reconcile-engine.ts`.
 
 Troubleshooting references registered by owner:
 `/afk` -> `plugins/dev/skills/engineering/afk/TROUBLESHOOTING.md`;
@@ -295,7 +196,7 @@ through `/memory:view`, `memory docs reference-graph`, and
 
 ## Standalone And Maintenance Routes
 
-- `/guard-process-birth` and `/guard-serialization` are path-declared briefs delivered on first touch of their governed source surfaces; they are invariant context, not operator-selected workflow routes.
+- `/guard-process-birth` and `/guard-serialization` declare file patterns for Worker and serialization changes. Their rules apply to those files. Check the host hook registration before relying on automatic delivery.
 - `/red-doctor` checks RedSkills adoption drift, including whether this router still
   covers the registered skill set, reports/fixes ADR 0098 tmp janitor hygiene, and
   runs the shared operational probe registry that fleet boot also consumes. It
@@ -335,7 +236,7 @@ through `/memory:view`, `memory docs reference-graph`, and
   repository-scoped.
 - TOON/TOONL operational reader changes are documentation-maintenance work:
   `/red-setup` owns the pinned `tq` host binary, `/red-doctor` verifies it, and
-  `/afk` plus `/daily-review` own the lane-reading examples.
+  `/afk` owns the lane-reading examples.
 - `/retake` reconstructs one Ticket's real state — PRs, branches, worktrees,
   uncommitted work, blocker, and retained **Session evidence** — then acts on it:
   requeue into `ready-for-agent`, adopt a hand-done branch through the no-agent
@@ -357,6 +258,8 @@ through `/memory:view`, `memory docs reference-graph`, and
   `/setup-pre-commit` are targeted utility routes.
 - `/code-review` is the two-axis diff review; hand-worked landing routes through
   `/retake`.
+- `/improve-codebase-architecture` explores structural changes across the codebase.
+- `/resolving-merge-conflicts` handles conflicting changes during a merge or rebase.
 - `/curate` is the interactive skill archive route.
 
 </supporting-info>

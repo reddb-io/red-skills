@@ -1,0 +1,28 @@
+# Dev skills for local coding sessions
+
+The Dev plugin installs the eight skills below. Pick a skill by the outcome you want. A session can start anywhere in the table.
+
+| What you say | Skill | Where it stops |
+| --- | --- | --- |
+| “Essa decisão antiga ainda faz sentido?” | [decide](../plugins/dev/skills/core/decide/SKILL.md) | A choice with its reason, or the question only the maintainer can settle. An agreed change can update the current contract in place. |
+| “Registra isso na #42” | [issue](../plugins/dev/skills/core/issue/SKILL.md) | The existing issue reflects the agreement and acceptance criteria. Asking for a draft keeps it in chat. |
+| “Aplica a correção combinada na #42” | [build](../plugins/dev/skills/core/build/SKILL.md) | The change on the branch, exercised against the issue's acceptance criteria. |
+| “Descobre por que trava quando reabre” | [diagnose](../plugins/dev/skills/core/diagnose/SKILL.md) | A reproduced cause, or a verified correction when a fix was requested. |
+| “Disseram que corrigiram. Confere no app?” | [prove](../plugins/dev/skills/core/prove/SKILL.md) | An observation from the affected interface on the candidate, including what still fails. |
+| “Revisa o diff desse PR contra a issue” | [review-pr](../plugins/dev/skills/core/review-pr/SKILL.md) | Findings supported by the diff, the issue and repository conventions. |
+| “Sobe esse branch e abre o PR” | [open-pr](../plugins/dev/skills/core/open-pr/SKILL.md) | The new or existing PR URL, linked issue and verification evidence. |
+| “Acompanha esse PR até ficar pronto pra eu revisar” | [ready-pr](../plugins/dev/skills/core/ready-pr/SKILL.md) | The requested state of checks, feedback and readiness. Merging takes an explicit request. |
+
+For **“pega a #42 e resolve esse crash”**, read the issue and latest comments first. An agreed correction selects `build` through the regression check. A symptom or an unconfirmed hypothesis selects `diagnose`. Reopen the investigation if the reproduction contradicts the accepted explanation or the fix fails. Projects using this convention can put this short instruction in `AGENTS.md`:
+
+> Em tarefas de uma issue, leia o texto e os comentários antes de explorar o código. Carregue a skill da etapa atual. Para um crash com correção já escolhida na issue, use `build` até verificar o resultado. Se a issue traz apenas o sintoma, passos para reproduzir ou uma hipótese, use `diagnose` até resolver o pedido. Só reabra a investigação se a reprodução contrariar a explicação aceita ou se a correção falhar.
+
+“Implementa a #42 e abre um PR” uses `build` then `open-pr`. Pass the issue, branch and evidence once. A verification performed while building is part of `build`. A separate request for evidence on an existing candidate selects `prove`.
+
+## Optional Council
+
+“Chama o council pra essa decisão” requests independent opinions on a design. The same request can target a diff. Install [council](../plugins/dev/optional/council/SKILL.md) separately if you use this workflow. It reports which providers actually participated. An ordinary review goes straight to `review-pr`.
+
+## Install and explore
+
+See the [host installation paths](../README.md#skills-for-local-coding-sessions), [decisions on the old Dev catalog](../.red/DEV-SKILL-CURATION.md) and the [alphabetical marketplace index](../plugins/README.md).

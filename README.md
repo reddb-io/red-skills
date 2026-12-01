@@ -7,12 +7,40 @@ Runtime software lives in [reddb-io/redskilled](https://github.com/reddb-io/reds
 MCP servers, daemon, apps, tunnel, IDE integrations, hooks, installers and all
 package publishing. Existing npm package names remain unchanged.
 
-## Install
+## Skills for local coding sessions
 
-Install the exact runtime version declared in `runtime.toon` using Redskilled's
+Installing the `dev` plugin exposes the [eight daily skills](skills/README.md). Their source is flat under [skills/core](plugins/dev/skills/core/). To add [council](plugins/dev/optional/council/SKILL.md), copy the entire `plugins/dev/optional/council` folder into your host’s skills directory and start a fresh session. The Dev package also carries it at `optional/council/`.
+
+| Host | Personal destination | Example request |
+| --- | --- | --- |
+| Claude Code CLI or the Code tab in Claude Desktop | `~/.claude/skills/` | “Rascunha uma issue para esse bug.” |
+| Codex CLI or Codex desktop | `~/.agents/skills/` | “Pega a #42 e resolve esse crash.” |
+| Redcode CLI or desktop | `~/.agents/skills/` | “Revisa o diff desse PR contra a issue.” |
+
+For a project-only Council or an individual core skill, use the same destination under the project root. Use the environment that runs the session, including its Linux home when running in WSL. Start a fresh session after copying. To update, recopy the chosen directories. GitHub operations use the host's authenticated connector or `gh`.
+
+The [Dev curation notes](.red/DEV-SKILL-CURATION.md) credit Matt Pocock, Lauren Tan and Theo Browne and explain which practices we adapted. The [marketplace index](plugins/README.md) lists the existing skills alphabetically.
+
+## Install the marketplace
+
+For a published revision, install the runtime version declared in `runtime.toon` using Redskilled's
 `scripts/install-runtime.sh <version>`, then register this marketplace in your host.
 The `red-skills-*` commands must be on the host's PATH. Hooks and MCP declarations
 invoke installed commands; they do not download software or execute repository scripts.
+
+To upgrade from v4, install the complete Redskilled 5.0.0 package set, update the marketplace to this revision and start a fresh host session. Keep the project's existing `.red/config.yaml`. The daemon reads the operator catalog for native Workers and honors the existing Dev allowlist. A project-owned skill takes precedence when it shares a name with an installed skill.
+
+To expose all operator commands in a dedicated local marketplace, run `node scripts/prepare-skills.mjs --source <red-skills-checkout> --legacy-dev` from a compatible Redskilled checkout and register that composed checkout in the host. This preserves the `dev` namespace. Running the same command without `--legacy-dev` restores the daily profile.
+
+### Optional Claude Code status bar
+
+The daily Dev plugin registers zero hooks in Claude Code and Codex. To show a compact Claude footer, install the companion runtime and merge this setting into `.claude/settings.json`. Start a new Claude Code session to see it.
+
+```json
+{"statusLine":{"type":"command","command":"red-skills-claude-statusline"}}
+```
+
+Example: `Sonnet · api · ctx 27%`. Claude supplies the values on stdin. The command makes no network requests or background refreshes. An existing custom footer can be kept as-is.
 
 ## Contribute
 
@@ -34,7 +62,7 @@ runtime apps.
 
 | Plugin | Job | Use it when |
 | --- | --- | --- |
-| [`dev`](./plugins/dev/.claude-plugin/plugin.json) | Engineering workflow: issue triage, autonomous execution, worktree safety, review-gated landing, process dashboards, runner policy, and codebase orientation. | You want an agent to plan, execute, review, or ship code work. |
+| [`dev`](./plugins/dev/.claude-plugin/plugin.json) | Decisions, issues, implementation, diagnosis, verification, reviews and PR delivery. | You want an agent to plan, execute, review, or ship code work. |
 | [`memory`](./plugins/memory/README.md) | Governed operational memory: decisions, validations, reasoning attempts, stale-claim checks, context packs, and skill telemetry evidence. | You want agents to stop repeating old mistakes after context resets. |
 | [`brain`](./plugins/brain/README.md) | Project-local knowledge: typed artifacts, personal/project facts, sources, graph connections, search, cited answers, and dashboards. | You want durable knowledge the human may ask about later. |
 
@@ -46,6 +74,8 @@ Maintainer-only plugin:
 
 ### Dev
 
+The commands and pre-tool guards below belong to the Redskilled operator profile. Guard execution depends on the runner enabling hooks.
+
 <img src="docs/plugin-dev.svg" alt="dev plugin - issue pipeline, autonomous execution, landing, and codebase orientation" width="100%" />
 
 `dev` owns the engineering workflow: issue pipeline, autonomous execution,
@@ -53,7 +83,7 @@ interactive landing, process visibility, setup/adoption checks, codebase
 orientation, and three MCP servers — [`redskilled`](./plugins/dev/skills/engineering/afk/MCP.md),
 [`navigator`](./apps/mcp-navigator/README.md), and [`rsp`](./apps/rsp/README.md).
 
-Core responsibilities:
+The Redskilled operator profile provides the following workflows.
 
 - Bootstrap RedSkills with [`red-setup`](./plugins/dev/skills/engineering/red-setup/SKILL.md).
 - Maintain issue state with [`triage`](./plugins/dev/skills/engineering/triage/SKILL.md), [`to-spec`](./plugins/dev/skills/engineering/to-spec/SKILL.md), and [`to-tickets`](./plugins/dev/skills/engineering/to-tickets/SKILL.md).

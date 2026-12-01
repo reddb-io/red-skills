@@ -1,32 +1,3 @@
 {
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "red-skills-hook dev/codex/SessionStart/0"
-          },
-          {
-            "type": "command",
-            "command": "red-skills-hook dev/codex/SessionStart/1"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "red-skills-hook dev/codex/PreToolUse/0"
-          },
-          {
-            "type": "command",
-            "command": "red-skills-hook dev/codex/PreToolUse/1"
-          }
-        ]
-      }
-    ]
-  }
+  "hooks": {}
 }

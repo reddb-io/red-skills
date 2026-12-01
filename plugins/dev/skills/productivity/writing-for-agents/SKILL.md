@@ -240,8 +240,7 @@ artifact is visible in the same skill, split that phase into its own skill. The
 separate load boundary hides the payoff until the gather phase meets its own
 completion criterion.
 
-In-repo exemplars: `/start` hands off to `/to-spec`, and `writing-fragments` is
-separate from `writing-shape` and `writing-beats`.
+For example, `/start` gathers the domain decisions that `/to-spec` needs to draft a spec.
 
 ### TROUBLESHOOTING references
 

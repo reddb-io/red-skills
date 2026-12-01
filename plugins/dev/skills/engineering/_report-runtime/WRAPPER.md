@@ -29,7 +29,9 @@ as `mcp__<server-slug>__<tool>` — resolve the exact identifier with a tool sea
 for the bare name once, then reuse it for the session. Tables and prose always
 use the bare name.
 
-## When the tools are not there
+A published schema can belong to a refused route. Check the availability table in the linked MCP contract first. In particular, `audit_skills`, `daily_review` and `weekly_review` refuse calls in this runtime. Report that limitation and end the report request there.
+
+## When a served tool is missing from the session
 
 **First ask whether the plugin was installed or updated in THIS session — if so,
 run `/reload-plugins` (or start a new session).** A host registers MCP servers at

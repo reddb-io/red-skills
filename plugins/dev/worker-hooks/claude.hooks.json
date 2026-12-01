@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "red-skills-hook dev/claude/PreToolUse/0"
+          },
+          {
+            "type": "command",
+            "command": "red-skills-hook dev/claude/PreToolUse/1"
+          }
+        ]
+      }
+    ]
+  }
+}

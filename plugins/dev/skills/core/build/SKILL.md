@@ -1,0 +1,13 @@
+---
+name: build
+working-mode: interactive
+description: "Implement an agreed change. When an issue specifies the correction for a crash, own it through reproduction, patch and regression check. Use for requests like “aplica o que combinamos no ticket” or “ship the agreed fix”."
+---
+
+# Implement a change
+
+Use the agreed change from the conversation, or read the issue and latest maintainer comments in the correct repository. Check its acceptance criteria, existing branches and PRs.
+
+For an approved bug fix, use this procedure through verification. Reproduce the reported failure when practical, apply the chosen correction and rerun the same case alongside the behavior to preserve. Reopen the cause only if fresh evidence contradicts the issue’s explanation or the fix leaves the original failure in place. For a feature, implement the agreed slice and exercise the user’s entry point. Review the resulting diff against the criteria and report the evidence.
+
+A request to implement ends with the verified change on the working branch. If the user also asks for a PR, use the branch, evidence and issue reference to open it (`open-pr` when installed). Adopting a branch into the Redskilled queue is a separate operator request handled by `retake`. Use a closing keyword only when merging would fully resolve the issue.

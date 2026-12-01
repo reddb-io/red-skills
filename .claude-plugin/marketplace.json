@@ -8,7 +8,7 @@
     {
       "name": "dev",
       "source": "./plugins/dev",
-      "description": "reddb.io dev plugin — engineering skills for code agents (autonomous /afk loop, triage, tdd, diagnose, graph-aware codebase understanding, wiki, …)"
+      "description": "Decide, track issues, build, diagnose and verify changes, review diffs, open pull requests and follow them to readiness."
     },
     {
       "name": "memory",

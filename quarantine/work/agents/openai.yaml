@@ -1,0 +1,3 @@
+interface:
+  display_name: "Work"
+  short_description: "Follow the Red Skills workflow when the user explicitly asks for the Work workflow, from a design decision or GitHub issue through implementation, diagnosis, verification, review, or PR delivery in the current coding session."
