@@ -7,16 +7,17 @@ Runtime software lives in [reddb-io/redskilled](https://github.com/reddb-io/reds
 MCP servers, daemon, apps, tunnel, IDE integrations, hooks, installers and all
 package publishing. Existing npm package names remain unchanged.
 
-## Red Work in a local coding session
+## Skills for local coding sessions
 
-Install the standalone [red-work skill](plugins/dev/skills/standalone/red-work/SKILL.md)
-for one entry point to decisions, GitHub issues, diagnosis, implementation, verification
-and PR delivery. It uses the session's own tools. GitHub operations use an authenticated
-GitHub connector or `gh`. The standalone workflow runs independently of the marketplace runtime.
+Open the [skill directory](skills/README.md) for the flat pilot catalog and an alphabetical
+index of the existing marketplace skills. The pilot compares one [Red Work entry point](skills/red-work/SKILL.md)
+with eight individually selectable skills. Both use the session's tools and an authenticated
+GitHub connector or `gh` for GitHub operations.
 
-Copy the entire `plugins/dev/skills/standalone/red-work` directory, including its
-`references`, to the destination for your local environment. Recopy the directory
-when updating. A project installation uses the same paths without the leading `~/`.
+For the single-entry option, copy `skills/red-work` with its references. For the
+split option, copy the eight named directories in the catalog to the same host's
+skills folder. To pilot one in a project, copy only the desired directory. Recopy
+when updating. Project installations use the same paths without the leading `~/`.
 
 | Local host | Personal destination | Try it in a coding session |
 | --- | --- | --- |

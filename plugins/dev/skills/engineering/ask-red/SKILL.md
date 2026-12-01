@@ -19,7 +19,12 @@ default lane, one exception lane, and several on-ramps that feed those lanes.
 If the operator asks for **Red Work** in their current Claude Code, Codex or Redcode
 session, select the separately installed `red-work` skill. It takes an idea, issue,
 failure or PR through the endpoint named in the request using the host's own tools.
-If it is missing, point to the standalone installation in the marketplace README.
+For the split pilot, match the requested action to the corresponding installed skill.
+Issue drafting or filing uses `red-issue`, implementing an issue uses `red-build`,
+and opening, reviewing and following a PR use `red-open-pr`, `red-review` and
+`red-ready-pr` respectively. Design, troubleshooting and checking an existing
+change use `red-plan`, `red-diagnose` and `red-verify`.
+The marketplace README links the flat catalog and standalone installation.
 The working modes below apply to the runtime-backed marketplace.
 
 **Route by repository ownership.** Skills and marketplace content belong to
