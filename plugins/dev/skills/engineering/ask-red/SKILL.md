@@ -24,6 +24,7 @@ Issue drafting or filing uses `issue`, implementing a defined change uses `build
 and opening, reviewing and following a PR use `open-pr`, `review-pr` and
 `ready-pr` respectively. Design, troubleshooting and checking an existing
 change use `decide`, `diagnose` and `prove`. A PR number alone does not choose the route.
+Revisiting a past decision in the pilot uses `decide`. Updating what was agreed for a ticket uses `issue`. Reserve the marketplace's `/adr-editor` for explicit maintenance of the legacy ADR collection.
 For a crash in a numbered issue, choose from the ticket and latest comments before inspecting the implementation. An unexplained symptom or hypothesis calls for `diagnose`. An agreed correction stays in `build` through the regression check. Reopen investigation if the observed behavior contradicts the accepted explanation or the original failure persists.
 Use `prove` to reproduce behavior, `review-pr` for findings on the diff, and
 `ready-pr` to follow checks or feedback through the requested PR state.

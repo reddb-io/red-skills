@@ -25,7 +25,7 @@ Either pilot can also install [council](council/SKILL.md). “Chama o council pa
 
 ## Existing marketplace skills, A–Z
 
-- [adr-editor](../plugins/dev/skills/engineering/adr-editor/SKILL.md) · dev
+- [adr-editor](../plugins/dev/skills/engineering/adr-editor/SKILL.md) · dev, legacy ADR collection maintenance. In the pilot, `decide` revisits the choice and `issue` records task-specific agreements.
 - [afk](../plugins/dev/skills/engineering/afk/SKILL.md) · dev
 - [ask-red](../plugins/dev/skills/engineering/ask-red/SKILL.md) · dev
 - [audit-skills](../plugins/dev/skills/engineering/audit-skills/SKILL.md) · dev
