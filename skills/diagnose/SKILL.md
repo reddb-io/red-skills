@@ -1,5 +1,5 @@
 ---
-name: red-diagnose
+name: diagnose
 description: "Use when the user asks to find the cause of an observed failure or fix a reported symptom, e.g. “descobre por que trava”, “corrige esse crash” or “debug this regression”."
 ---
 

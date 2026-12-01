@@ -1,5 +1,5 @@
 ---
-name: red-build
+name: build
 description: "Use when the user asks to implement an agreed change or work an existing issue, e.g. “pega a #42 e implementa”, “faz essa feature” or “build this”."
 ---
 

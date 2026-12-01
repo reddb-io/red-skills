@@ -1,9 +1,9 @@
 ---
-name: red-work
-description: Follow the Red Skills workflow when the user asks for Red Work, from a design decision or GitHub issue through implementation, diagnosis, verification, review, or PR delivery in the current coding session.
+name: work
+description: Follow the Red Skills workflow when the user explicitly asks for the Work workflow, from a design decision or GitHub issue through implementation, diagnosis, verification, review, or PR delivery in the current coding session.
 ---
 
-# Red Work
+# Work
 
 Pick the route from the outcome the user asks for. A GitHub number identifies an object. The verb determines the work. Carry the user's requested endpoint through the session. For a compound request, finish each applicable route and continue to the agreed endpoint. Use local project commands and the GitHub connector or authenticated `gh` available to this session.
 

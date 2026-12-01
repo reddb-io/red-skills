@@ -1,3 +1,0 @@
-interface:
-  display_name: "Red Work"
-  short_description: "Follow the Red Skills workflow when the user asks for Red Work, from a design decision or GitHub issue through implementation, diagnosis, verification, review, or PR delivery in the current coding session."

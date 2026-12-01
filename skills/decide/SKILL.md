@@ -1,5 +1,5 @@
 ---
-name: red-plan
+name: decide
 description: "Use when the user wants to decide what to build or choose between designs before coding, e.g. “vamos discutir essa ideia”, “qual abordagem adotamos?” or “help me plan this change”."
 ---
 

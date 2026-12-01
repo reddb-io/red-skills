@@ -1,5 +1,5 @@
 ---
-name: red-issue
+name: issue
 description: "Use when the requested deliverable is a GitHub issue or a set of tickets, e.g. “abre uma issue”, “rascunha esse ticket” or “split this plan into issues”."
 ---
 

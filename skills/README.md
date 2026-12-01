@@ -1,17 +1,17 @@
 # Skills
 
-The revamp has two candidates. A is [red-work](red-work/SKILL.md), the single entry point. B exposes the eight sibling directories below. Each skill installs independently and receives the user's task in the active session.
+The revamp has two candidates. A is [work](work/SKILL.md), the single entry point. B exposes the eight sibling directories below. Each skill installs independently and receives the user's task in the active session.
 
 | What the user asks for | Skill |
 | --- | --- |
-| “Vamos decidir como fazer isso” | [red-plan](red-plan/SKILL.md) |
-| “Abre uma issue pra esse crash” | [red-issue](red-issue/SKILL.md) |
-| “Pega a #42 e implementa” | [red-build](red-build/SKILL.md) |
-| “Descobre por que trava” | [red-diagnose](red-diagnose/SKILL.md) |
-| “Só confirma se resolveu” | [red-verify](red-verify/SKILL.md) |
-| “Revisa esse diff” | [red-review](red-review/SKILL.md) |
-| “Abre o PR” | [red-open-pr](red-open-pr/SKILL.md) |
-| “Acompanha esse PR até ficar pronto” | [red-ready-pr](red-ready-pr/SKILL.md) |
+| “Vamos decidir como fazer isso” | [decide](decide/SKILL.md) |
+| “Abre uma issue pra esse crash” | [issue](issue/SKILL.md) |
+| “Pega a #42 e implementa” | [build](build/SKILL.md) |
+| “Descobre por que trava” | [diagnose](diagnose/SKILL.md) |
+| “Só confirma se resolveu” | [prove](prove/SKILL.md) |
+| “Revisa esse diff” | [review-pr](review-pr/SKILL.md) |
+| “Abre o PR” | [open-pr](open-pr/SKILL.md) |
+| “Acompanha esse PR até ficar pronto” | [ready-pr](ready-pr/SKILL.md) |
 
 An issue or PR number alone leaves the task open. “Implement #42 and open a PR” asks for two outcomes, in order. “What does ‘open a PR’ mean?” is a question about terminology. The user's requested action determines skill selection.
 

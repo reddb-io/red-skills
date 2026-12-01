@@ -1,5 +1,5 @@
 ---
-name: red-verify
+name: prove
 description: "Use when the user wants evidence that existing behavior or a candidate works, e.g. “só confirma se resolveu”, “testa esse fluxo” or “verify the fix”."
 ---
 

@@ -10,20 +10,20 @@ package publishing. Existing npm package names remain unchanged.
 ## Skills for local coding sessions
 
 Open the [skill directory](skills/README.md) for the flat pilot catalog and an alphabetical
-index of the existing marketplace skills. The pilot compares one [Red Work entry point](skills/red-work/SKILL.md)
+index of the existing marketplace skills. The pilot compares one [Work entry point](skills/work/SKILL.md)
 with eight individually selectable skills. Both use the session's tools and an authenticated
 GitHub connector or `gh` for GitHub operations.
 
-For the single-entry option, copy `skills/red-work` with its references. For the
+For the single-entry option, copy `skills/work` with its references. For the
 split option, copy the eight named directories in the catalog to the same host's
 skills folder. To pilot one in a project, copy only the desired directory. Recopy
 when updating. Project installations use the same paths without the leading `~/`.
 
 | Local host | Personal destination | Try it in a coding session |
 | --- | --- | --- |
-| Claude Code CLI or the Code tab in Claude Desktop | `~/.claude/skills/red-work/` | `/red-work Turn this plan into GitHub issues.` |
-| Codex CLI or Codex desktop app | `~/.agents/skills/red-work/` | `$red-work Implement issue #42 and open a PR.` |
-| Redcode CLI or desktop | `~/.agents/skills/red-work/` | Ask to use `red-work`. In Desktop, select **Skills → red-work → Load into conversation**, then send the task. |
+| Claude Code CLI or the Code tab in Claude Desktop | `~/.claude/skills/work/` | `/work Turn this plan into GitHub issues.` |
+| Codex CLI or Codex desktop app | `~/.agents/skills/work/` | `$work Implement issue #42 and open a PR.` |
+| Redcode CLI or desktop | `~/.agents/skills/work/` | Ask to use `work`. In Desktop, select **Skills → work → Load into conversation**, then send the task. |
 
 Use the home directory of the environment running the session. For example, a Claude
 Desktop session running in WSL reads its Linux environment. Start a new local session

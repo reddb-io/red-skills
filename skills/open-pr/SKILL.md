@@ -1,5 +1,5 @@
 ---
-name: red-open-pr
+name: open-pr
 description: "Use when the user asks to file a pull request from a change or branch, e.g. “abre um PR”, “sobe esse branch e cria o PR” or “file a pull request”."
 ---
 
