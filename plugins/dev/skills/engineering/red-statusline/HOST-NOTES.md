@@ -4,6 +4,10 @@ Reference material for the host branches in `SKILL.md`. Read only the section fo
 the branch you are wiring; these notes preserve the recipes, line-shape rules,
 and rationale outside the hot path.
 
+## Compact Claude bar
+
+The installed `red-skills-claude-statusline` reads Claude’s session JSON on stdin and prints one line. The sections below describe the optional operator panel.
+
 ## Two-Client Architecture
 
 The statusline data surface has two distinct client paths with different render-path constraints:
@@ -46,7 +50,7 @@ The AFK rows are quiet when no worker is active. Hosts that cannot run a command
 **Host capabilities differ; the product architecture should not.** Treat the RedSkills statusline as:
 
 1. One renderer: the daemon statusline command.
-2. Host adapters: Claude Code's command-backed `statusLine`; Codex's global `tui.status_line` list and plugin `SessionStart` hook.
+2. Host adapters: Claude Code's command-backed `statusLine`; the native Codex `tui.status_line` preference.
 3. Fallback visibility: `/afk monitor`, which works when a host has no command-backed footer.
 
 This mirrors how Codex itself organizes customization: skills define reusable workflows, plugins distribute skills plus hooks/MCP/apps, `config.toml` stores host settings, and hooks attach lifecycle behavior next to the active plugin/config layer. Keep RedSkills logic in the bundle and keep host-specific wiring in the host sections below.
@@ -175,34 +179,7 @@ per-repo like the Claude path):
 status_line = ["project", "git-branch", "model-with-reasoning", "context-remaining", "task-progress"]
 ```
 
-**Surviving Codex config resets.** A global `tui.status_line` gets dropped when Codex rewrites `~/.codex/config.toml`, but the dev plugin's Codex `SessionStart` hook re-asserts it so a reset self-heals on the next session start — why and how (the additive, atomic, absent-only re-write) is described below.
-
-This is intentionally host-global and plugin-gated. Codex stores footer
-preferences in `~/.codex/config.toml`, while RedSkills gates global hook side
-effects on the repo's `.red/config.yaml` `plugins.dev.enabled: true` flag. That
-keeps the installed plugin available everywhere but inert outside opted-in
-repos, matching the rest of the RedSkills hook model.
-
-For live AFK visibility under Codex, `/afk monitor` remains the canonical
-dashboard. Normal `/afk run` launches and `/afk fleet` launches also try to
-attach one read-only Codex monitor agent when the host exposes a sub-agent
-primitive; the prompt comes from `afk codex-monitor-agent --mode run|fleet`.
-When the primitive is unavailable, Codex falls back to the monitor dashboard.
-When Codex ships a command-backed statusline (openai/codex#17827 / #20244), this
-skill can add a `{ type = "command", command = … }` entry pointing at the same
-AFK bundle so the line matches Claude Code's.
-
-## Codex Rationale
-
-That global `tui.status_line` gets dropped whenever Codex rewrites
-`~/.codex/config.toml` (e.g. re-syncing plugin `[hooks.state]` on update),
-blanking the footer "every update". The dev plugin's Codex `SessionStart` hook
-re-asserts it: `hooks/ensure-codex-statusline.mjs` inserts `status_line` **only
-when absent** (never clobbers an operator's own value) via an **atomic** write
-(temp + rename — a race with Codex's writer can lose the update but never corrupt
-the file). So a reset self-heals on the next session start. The hook is additive
-and idempotent; disable it by removing the second `SessionStart` entry in
-`hooks/codex.hooks.json`.
+The daily and operator profiles leave the Codex footer under the user’s control. If an update resets the preference, apply the recipe above only at the user’s request. For live Workers, open `/afk monitor`.
 
 ## OpenCode Adapter
 

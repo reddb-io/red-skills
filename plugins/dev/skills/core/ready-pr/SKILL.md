@@ -1,5 +1,6 @@
 ---
 name: ready-pr
+working-mode: interactive
 description: "Use when the user asks to take over, monitor, prepare or land a pull request, e.g. “retoma esse PR”, “acompanha o CI até ficar pronto” or “merge it when green”."
 ---
 

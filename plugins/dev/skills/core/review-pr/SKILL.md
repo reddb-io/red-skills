@@ -1,5 +1,6 @@
 ---
 name: review-pr
+working-mode: interactive
 description: "Use when the user asks for findings on a diff or PR, e.g. “revisa esse PR”, “pede uma segunda leitura desse diff” or “review my changes”."
 ---
 

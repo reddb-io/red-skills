@@ -1,8 +1,8 @@
 {
   "name": "@reddb-io/red-skills-dev",
-  "version": "4.4.1",
+  "version": "5.0.0",
   "private": true,
-  "description": "reddb.io dev plugin - engineering skills for code agents (autonomous /afk loop, /go dispatch, triage, tdd, diagnose, graph-aware codebase understanding, ...)",
+  "description": "Decide, track issues, build, diagnose and verify changes, review diffs, open pull requests and follow them to readiness.",
   "license": "Apache-2.0",
   "homepage": "https://github.com/reddb-io/red-skills",
   "repository": {
@@ -16,10 +16,7 @@
   ],
   "pi": {
     "skills": [
-      "./skills/engineering/*/SKILL.md",
-      "./skills/knowledge/*/SKILL.md",
-      "./skills/productivity/*/SKILL.md",
-      "./skills/misc/*/SKILL.md"
+      "./skills/core/*/SKILL.md"
     ]
   }
 }

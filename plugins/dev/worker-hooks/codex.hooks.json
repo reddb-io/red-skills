@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "red-skills-hook dev/codex/PreToolUse/0"
+          },
+          {
+            "type": "command",
+            "command": "red-skills-hook dev/codex/PreToolUse/1"
+          }
+        ]
+      }
+    ]
+  }
+}

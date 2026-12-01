@@ -6,6 +6,6 @@ permissions:
   contents: read
 jobs:
   content:
-    uses: reddb-io/redskilled/.github/workflows/skills-content.yml@1f0d2164f572cb962506933c3aefc8b20cb45488
+    uses: reddb-io/redskilled/.github/workflows/skills-content.yml@29b649c2570b777bd306ea745ca14d6f99fef938
     with:
-      runtime-ref: 1f0d2164f572cb962506933c3aefc8b20cb45488
+      runtime-ref: 29b649c2570b777bd306ea745ca14d6f99fef938

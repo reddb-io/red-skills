@@ -9,43 +9,36 @@ package publishing. Existing npm package names remain unchanged.
 
 ## Skills for local coding sessions
 
-Open the [skill directory](skills/README.md) for the flat pilot catalog and an alphabetical
-index of the existing marketplace skills. The pilot compares one [Work entry point](skills/work/SKILL.md)
-with eight individually selectable skills. Both use the session's tools and an authenticated
-GitHub connector or `gh` for GitHub operations.
+Installing the `dev` plugin exposes the [eight daily skills](skills/README.md). Their source is flat under [skills/core](plugins/dev/skills/core/). To add [council](plugins/dev/optional/council/SKILL.md), copy the entire `plugins/dev/optional/council` folder into your host’s skills directory and start a fresh session. The Dev package also carries it at `optional/council/`.
 
-Either setup can add [council](skills/council/SKILL.md). Copy `skills/council`
-into the same skills folder and ask “chama o council pra essa decisão”.
-
-For the single-entry option, copy `skills/work` with its references. For the
-split option, copy the eight named directories in the catalog to the same host's
-skills folder. To pilot one in a project, copy only the desired directory. Recopy
-when updating. Project installations use the same paths without the leading `~/`.
-
-| Local host | Personal destination | Try it in a coding session |
+| Host | Personal destination | Example request |
 | --- | --- | --- |
-| Claude Code CLI or the Code tab in Claude Desktop | `~/.claude/skills/work/` | `/work Turn this plan into GitHub issues.` |
-| Codex CLI or Codex desktop app | `~/.agents/skills/work/` | `$work Implement issue #42 and open a PR.` |
-| Redcode CLI or desktop | `~/.agents/skills/work/` | Ask to use `work`. In Desktop, select **Skills → work → Load into conversation**, then send the task. |
+| Claude Code CLI or the Code tab in Claude Desktop | `~/.claude/skills/` | “Rascunha uma issue para esse bug.” |
+| Codex CLI or Codex desktop | `~/.agents/skills/` | “Pega a #42 e resolve esse crash.” |
+| Redcode CLI or desktop | `~/.agents/skills/` | “Revisa o diff desse PR contra a issue.” |
 
-Use the home directory of the environment running the session. For example, a Claude
-Desktop session running in WSL reads its Linux environment. Start a new local session
-after installation. The GitHub verb determines the endpoint. “Review PR #42” returns
-findings in chat. “Get PR #42 ready for me” includes following its required checks.
+For a project-only Council or an individual core skill, use the same destination under the project root. Use the environment that runs the session, including its Linux home when running in WSL. Start a fresh session after copying. To update, recopy the chosen directories. GitHub operations use the host's authenticated connector or `gh`.
 
-The Red Work method draws on Matt Pocock's issue slicing and review against intent,
-Lauren Tan's verification on the user's actual interface, and Theo Browne's
-independent reviews and explicit PR delivery endpoints.
-[Matt's engineering skills](https://github.com/mattpocock/skills/tree/main/skills/engineering) ·
-[Lauren's pstack](https://github.com/cursor/plugins/tree/main/pstack) ·
-[Theo's tstack](https://github.com/t3dotgg/tstack).
+The [Dev curation notes](.red/DEV-SKILL-CURATION.md) credit Matt Pocock, Lauren Tan and Theo Browne and explain which practices we adapted. The [marketplace index](plugins/README.md) lists the existing skills alphabetically.
 
-## Install the runtime-backed marketplace
+## Install the marketplace
 
-Install the exact runtime version declared in `runtime.toon` using Redskilled's
+For a published revision, install the runtime version declared in `runtime.toon` using Redskilled's
 `scripts/install-runtime.sh <version>`, then register this marketplace in your host.
 The `red-skills-*` commands must be on the host's PATH. Hooks and MCP declarations
 invoke installed commands; they do not download software or execute repository scripts.
+
+On this development branch, use the companion Redskilled checkout that reads [the operator catalog](plugins/dev/redskilled-skills.json). The release pins still identify the previous published pair. Older Workers read the public Claude manifest directly. Keep existing deployments on their pinned content until the compatible runtime ships and its version is pinned here. To expose all operator commands in a dedicated local marketplace, run `node scripts/prepare-skills.mjs --source <red-skills-checkout> --legacy-dev` from a compatible Redskilled checkout and register that composed checkout in the host. This preserves the `dev` namespace. Running the same command without `--legacy-dev` restores the daily profile.
+
+### Optional Claude Code status bar
+
+The daily Dev plugin registers zero hooks in Claude Code and Codex. To show a compact Claude footer, install the companion runtime and merge this setting into `.claude/settings.json`. Start a new Claude Code session to see it.
+
+```json
+{"statusLine":{"type":"command","command":"red-skills-claude-statusline"}}
+```
+
+Example: `Sonnet · api · ctx 27%`. Claude supplies the values on stdin. The command makes no network requests or background refreshes. An existing custom footer can be kept as-is.
 
 ## Contribute
 
@@ -67,7 +60,7 @@ runtime apps.
 
 | Plugin | Job | Use it when |
 | --- | --- | --- |
-| [`dev`](./plugins/dev/.claude-plugin/plugin.json) | Engineering workflow: issue triage, autonomous execution, worktree safety, review-gated landing, process dashboards, runner policy, and codebase orientation. | You want an agent to plan, execute, review, or ship code work. |
+| [`dev`](./plugins/dev/.claude-plugin/plugin.json) | Decisions, issues, implementation, diagnosis, verification, reviews and PR delivery. | You want an agent to plan, execute, review, or ship code work. |
 | [`memory`](./plugins/memory/README.md) | Governed operational memory: decisions, validations, reasoning attempts, stale-claim checks, context packs, and skill telemetry evidence. | You want agents to stop repeating old mistakes after context resets. |
 | [`brain`](./plugins/brain/README.md) | Project-local knowledge: typed artifacts, personal/project facts, sources, graph connections, search, cited answers, and dashboards. | You want durable knowledge the human may ask about later. |
 
@@ -79,6 +72,8 @@ Maintainer-only plugin:
 
 ### Dev
 
+The commands and pre-tool guards below belong to the Redskilled operator profile. Guard execution depends on the runner enabling hooks.
+
 <img src="docs/plugin-dev.svg" alt="dev plugin - issue pipeline, autonomous execution, landing, and codebase orientation" width="100%" />
 
 `dev` owns the engineering workflow: issue pipeline, autonomous execution,
@@ -86,7 +81,7 @@ interactive landing, process visibility, setup/adoption checks, codebase
 orientation, and three MCP servers — [`redskilled`](./plugins/dev/skills/engineering/afk/MCP.md),
 [`navigator`](./apps/mcp-navigator/README.md), and [`rsp`](./apps/rsp/README.md).
 
-Core responsibilities:
+The Redskilled operator profile provides the following workflows.
 
 - Bootstrap RedSkills with [`red-setup`](./plugins/dev/skills/engineering/red-setup/SKILL.md).
 - Maintain issue state with [`triage`](./plugins/dev/skills/engineering/triage/SKILL.md), [`to-spec`](./plugins/dev/skills/engineering/to-spec/SKILL.md), and [`to-tickets`](./plugins/dev/skills/engineering/to-tickets/SKILL.md).

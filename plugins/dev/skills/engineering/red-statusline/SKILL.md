@@ -1,7 +1,7 @@
 ---
 name: red-statusline
 working-mode: interactive
-description: Install or inspect the RedSkills statusline for the active host. RedSkills renders one statusline from the `redskilled` daemon; Claude Code wires it through `.claude/settings.json` as a command-backed statusLine, while Codex configures the built-in `tui.status_line` footer and the dev plugin's SessionStart self-heal hook. Preserves existing config unless replacement is explicitly requested.
+description: Inspect or configure the compact Claude Code status bar, the optional operator fleet panel, or a native Codex footer when explicitly requested.
 disable-model-invocation: true
 ---
 
@@ -22,7 +22,7 @@ disable-model-invocation: true
 1. Inspect `.red/config.yaml`, `.claude/settings.json`, and whether `jq` is available.
 2. **Opt-out gate** — if `.red/config.yaml` has top-level `statusline: false` or nested `afk.statusline: false`, stop and tell the user it is disabled.
 3. **Existing-config gate** — if `.claude/settings.json` already has `statusLine`, preserve it unless the user explicitly asked to replace it. Replacement touches only `statusLine`; keep every other key.
-4. **Apply the adapter recipe** — read [HOST-NOTES.md](HOST-NOTES.md#claude-code-adapter-recipe), then write or merge the cached-bundle-first `statusLine` block exactly as documented there.
+4. For the compact bar set `statusLine` to `{"type":"command","command":"red-skills-claude-statusline"}` after verifying the installed command is on the host PATH. Use the [fleet panel recipe](HOST-NOTES.md#claude-code-adapter-recipe) only if the operator asks for live Worker telemetry.
 5. **Verify the write, and say what the probe did not prove** — confirm `.claude/settings.json` is valid JSON, contains `.statusLine.command`, and renders by piping minimal session JSON into the same command from the recipe. A passing probe **proves the command, not the host wiring**; never report it as proof the line will appear.
 6. **Report `written, restart needed` whenever you wrote** — Claude Code loads `.claude/settings.json` at **session start**, so the key just written is on disk and absent from the running process. Name the cure: **start a new session** (`/reload-plugins` reloads plugins, not project settings). A blank line in THIS session after a passing probe means **restart, not misconfiguration** (#3075). Say nothing about restarting when a gate above left an existing `statusLine` alone — that run changed no setting.
 
@@ -37,7 +37,7 @@ disable-model-invocation: true
 
 **Install nothing.** OpenCode is a runner lane, not an interactive host UI with a footer adapter. Point the user to `/afk monitor`, `/afk dashboard`, and Actions output. The full note is in [HOST-NOTES.md](HOST-NOTES.md#opencode-adapter).
 
-## 5. Report The Worker Modes
+## 5. Report Worker Modes Only For The Fleet Panel
 
 **Keep one host renderer.** the daemon statusline renderer renders the local bedrock, performs one bounded local socket read, and appends the daemon's finished Worker tail. The dev CLI that used to do this was deleted in #4031 — ADR 0147 §1 leaves `redskilled` as the execution chain's only shipped binary. Configure only that dev command in Claude Code; running a second daemon CLI beneath it duplicates the daemon document (#3559). Use `npx -y -p @reddb-io/red-skills@<version> red-skills-redskilled statusline` only for direct inspection: `global` names every project's owner, and `--verbose` adds the last line each Worker published.
 

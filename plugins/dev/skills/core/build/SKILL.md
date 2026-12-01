@@ -1,5 +1,6 @@
 ---
 name: build
+working-mode: interactive
 description: "Implement an agreed change. When an issue specifies the correction for a crash, own it through reproduction, patch and regression check. Use for requests like “aplica o que combinamos no ticket” or “ship the agreed fix”."
 ---
 

@@ -16,22 +16,21 @@ default lane, one exception lane, and several on-ramps that feed those lanes.
 
 ## 1. Classify The Situation
 
-If the operator asks for the **Work workflow** in their current Claude Code, Codex or Redcode
-session, select the separately installed `work` skill. It takes an idea, issue,
-failure or PR through the endpoint named in the request using the host's own tools.
-For the split pilot, match the requested action to the corresponding installed skill.
+For the default Dev plugin in Claude Code, Codex or Redcode, match the requested result to the installed skill.
 Issue drafting or filing uses `issue`, implementing a defined change uses `build`,
 and opening, reviewing and following a PR use `open-pr`, `review-pr` and
 `ready-pr` respectively. Design, troubleshooting and checking an existing
 change use `decide`, `diagnose` and `prove`. A PR number alone does not choose the route.
-Revisiting a past decision in the pilot uses `decide`. Updating what was agreed for a ticket uses `issue`. Reserve the marketplace's `/adr-editor` for explicit maintenance of the legacy ADR collection.
+Revisiting a past decision in the daily profile uses `decide`. Updating what was agreed for a ticket uses `issue`. Reserve the marketplace's `/adr-editor` for explicit maintenance of the legacy ADR collection.
 For a crash in a numbered issue, choose from the ticket and latest comments before inspecting the implementation. An unexplained symptom or hypothesis calls for `diagnose`. An agreed correction stays in `build` through the regression check. Reopen investigation if the observed behavior contradicts the accepted explanation or the original failure persists.
 Use `prove` to reproduce behavior, `review-pr` for findings on the diff, and
 `ready-pr` to follow checks or feedback through the requested PR state.
 An explicit request to convene the council on a decision or PR uses the optional
 `council` skill when installed. It reports which providers actually participated.
-The marketplace README links the flat catalog and standalone installation.
-The working modes below apply to the runtime-backed marketplace.
+The marketplace README links the flat catalog and standalone installation. The old
+single-entry `work` experiment is in quarantine. Route an explicit Work workflow
+request there only in a session where the operator installed that experiment.
+The working modes below apply to the Redskilled operator profile. Its commands can be exposed with the legacy installation documented in the marketplace README.
 
 **Route by repository ownership.** Skills and marketplace content belong to
 `reddb-io/red-skills`; software, hooks, MCPs, apps and package publication belong

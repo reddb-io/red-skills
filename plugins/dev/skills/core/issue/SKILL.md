@@ -1,5 +1,6 @@
 ---
 name: issue
+working-mode: interactive
 description: "Use when the deliverable is a GitHub issue, an update to an existing ticket or a set of tickets, e.g. “rascunha esse ticket”, “registra na #42 o que combinamos” or “split this plan into issues”."
 ---
 

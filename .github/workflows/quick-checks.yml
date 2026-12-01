@@ -24,12 +24,4 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Check changed whitespace
-        run: git diff --check HEAD^ HEAD
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Validate workflows, manifests and cost policy
-        run: |
-          python -m pip install --disable-pip-version-check PyYAML==6.0.3
-          python .github/scripts/quick-check.py
+      - uses: reddb-io/redskilled/.github/actions/content-quick-check@29b649c2570b777bd306ea745ca14d6f99fef938

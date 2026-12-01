@@ -1,5 +1,6 @@
 ---
 name: council
+working-mode: interactive
 description: "Use when the user asks to convene the council for a specific question or candidate, e.g. “chama o council pra essa decisão” or “run council on this PR”."
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: decide
+working-mode: interactive
 description: "Use when the user wants to plan a change, choose between designs or revisit an earlier decision, e.g. “vamos discutir essa ideia”, “essa decisão ainda faz sentido?” or “rethink our original design”."
 ---
 
