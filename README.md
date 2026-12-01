@@ -7,7 +7,36 @@ Runtime software lives in [reddb-io/redskilled](https://github.com/reddb-io/reds
 MCP servers, daemon, apps, tunnel, IDE integrations, hooks, installers and all
 package publishing. Existing npm package names remain unchanged.
 
-## Install
+## Red Work in a local coding session
+
+Install the standalone [red-work skill](plugins/dev/skills/standalone/red-work/SKILL.md)
+for one entry point to decisions, GitHub issues, diagnosis, implementation, verification
+and PR delivery. It uses the session's own tools. GitHub operations use an authenticated
+GitHub connector or `gh`. The standalone workflow runs independently of the marketplace runtime.
+
+Copy the entire `plugins/dev/skills/standalone/red-work` directory, including its
+`references`, to the destination for your local environment. Recopy the directory
+when updating. A project installation uses the same paths without the leading `~/`.
+
+| Local host | Personal destination | Try it in a coding session |
+| --- | --- | --- |
+| Claude Code CLI or the Code tab in Claude Desktop | `~/.claude/skills/red-work/` | `/red-work Turn this plan into GitHub issues.` |
+| Codex CLI or Codex desktop app | `~/.agents/skills/red-work/` | `$red-work Implement issue #42 and open a PR.` |
+| Redcode CLI or desktop | `~/.agents/skills/red-work/` | Ask to use `red-work`. In Desktop, select **Skills → red-work → Load into conversation**, then send the task. |
+
+Use the home directory of the environment running the session. For example, a Claude
+Desktop session running in WSL reads its Linux environment. Start a new local session
+after installation. The GitHub verb determines the endpoint. “Review PR #42” returns
+findings in chat. “Get PR #42 ready for me” includes following its required checks.
+
+The Red Work method draws on Matt Pocock's issue slicing and review against intent,
+Lauren Tan's verification on the user's actual interface, and Theo Browne's
+independent reviews and explicit PR delivery endpoints.
+[Matt's engineering skills](https://github.com/mattpocock/skills/tree/main/skills/engineering) ·
+[Lauren's pstack](https://github.com/cursor/plugins/tree/main/pstack) ·
+[Theo's tstack](https://github.com/t3dotgg/tstack).
+
+## Install the runtime-backed marketplace
 
 Install the exact runtime version declared in `runtime.toon` using Redskilled's
 `scripts/install-runtime.sh <version>`, then register this marketplace in your host.

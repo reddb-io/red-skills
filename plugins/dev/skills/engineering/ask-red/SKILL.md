@@ -16,6 +16,12 @@ default lane, one exception lane, and several on-ramps that feed those lanes.
 
 ## 1. Classify The Situation
 
+If the operator asks for **Red Work** in their current Claude Code, Codex or Redcode
+session, select the separately installed `red-work` skill. It takes an idea, issue,
+failure or PR through the endpoint named in the request using the host's own tools.
+If it is missing, point to the standalone installation in the marketplace README.
+The working modes below apply to the runtime-backed marketplace.
+
 **Route by repository ownership.** Skills and marketplace content belong to
 `reddb-io/red-skills`; software, hooks, MCPs, apps and package publication belong
 to `reddb-io/redskilled`. For missing commands, repair the installed runtime
