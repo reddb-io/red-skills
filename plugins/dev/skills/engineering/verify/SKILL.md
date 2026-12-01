@@ -1,7 +1,7 @@
 ---
 name: verify
 working-mode: interactive
-description: "Verify that a code change does what it's supposed to by driving a live app with the CDP driver and checking ground-truth snapshots. Use when asked to verify a PR, confirm a fix works, test a change manually, or validate that a feature is visible/functional before closing an issue."
+description: "Use when the user needs browser evidence from a live app through Chrome DevTools Protocol, such as confirming a visible control, a console error or a network response with red-browser snapshots."
 ---
 
 # Verify
@@ -37,7 +37,7 @@ description: "Verify that a code change does what it's supposed to by driving a 
 
 5. **Apply the stale-ref rule.** A `ref` reused across a page reload, navigation, or any state change may be stale — re-snapshot and re-resolve before asserting. The rule and its rationale live in `/ground-truth`; apply it here.
 
-6. **Iterate.** If the snapshot does not match expectations, diagnose → fix → re-snapshot. Do not close the issue or declare success until a snapshot confirms the expected state.
+6. **Report the observation.** For a verification request, return the action, expected state and fresh snapshot excerpt, including a mismatch. If the user also requested a fix, reproduce the failure and repeat the same check after the change.
 
 ## Hard rules
 

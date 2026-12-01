@@ -125,7 +125,7 @@ Each verb names the tool that serves it.
 - `/afk dashboard [--period 30d]` — `dashboard`: open work, live Workers, flow
   metrics and DORA proxies over a `periodDays` window.
 - `/afk daily-review` / `/afk weekly-review` — `daily_review` / `weekly_review`
-  over the same activity core.
+  both refuse calls in this runtime (#4113). Report the requested period as unavailable.
 - `/afk retake 123` — `retake`, a read tool that only recommends; the action it
   names is a separate explicit call.
 - `/afk reap` — `reap`: branch hygiene. `unblock_sweep` is its dependency-gate

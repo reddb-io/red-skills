@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Ask Red
 
-You do not need to remember every RedSkills command. Ask the router.
+Use `/ask-red` to choose the next step when the operator asks which workflow fits.
 
 A **flow** is a path through skills, not a single command. RedSkills has one
 default lane, one exception lane, and several on-ramps that feed those lanes.
@@ -23,7 +23,9 @@ For the split pilot, match the requested action to the corresponding installed s
 Issue drafting or filing uses `issue`, implementing an issue uses `build`,
 and opening, reviewing and following a PR use `open-pr`, `review-pr` and
 `ready-pr` respectively. Design, troubleshooting and checking an existing
-change use `decide`, `diagnose` and `prove`.
+change use `decide`, `diagnose` and `prove`. A PR number alone does not choose the route.
+Use `prove` to reproduce behavior, `review-pr` for findings on the diff, and
+`ready-pr` to follow checks or feedback through the requested PR state.
 The marketplace README links the flat catalog and standalone installation.
 The working modes below apply to the runtime-backed marketplace.
 
@@ -74,11 +76,11 @@ back into `/start`, `/to-spec`, `/to-tickets`, `/afk`, or `/hitl`.
 - **Writing or editing an agent-read document** -> `/writing-for-agents`,
   including a `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, or reference reached through
   a context pointer.
-- **Operations state** -> `/dashboard`, `/daily-review`, `/red-gains`, `/audit-skills`, or
-  `/context` depending on whether the question is queue health, period review,
-  rsp usage gains, skill quality, or repository context. For operational
-  troubleshooting, route to the owning reference: `/afk`, `/go`, `/hitl`, or
-  rsp.
+- **Operational reports** → for a period report (`/daily-review`) or skill scorecard
+  (`/audit-skills`), explain that the corresponding MCP routes refuse calls in
+  this runtime. Check [tool availability](../afk/MCP.md#which-tools-answer-today-4113)
+  before routing other operational reports. For rsp usage use `/red-gains`, and
+  for repository context use `/context`.
 - **Host daemon status, provisioning, policy, or lifecycle** -> `/redskilled`.
   It reads the daemon's socket, version, registrations, Workers, ceilings, and
   setting origins; provisions the daemon-owned home; edits host policy; and
@@ -158,23 +160,7 @@ Next handoff: <what must be true before the next command>
 
 <supporting-info>
 
-## Coverage Inventory
-
-The router must mention every published dev skill so `/red-doctor` can flag drift:
-`/afk`, `/ask-red`, `/guard-process-birth`, `/guard-serialization`, `/go`, `/manager`, `/wayfinder`, `/model-tier-policy`, `/curate`,
-`/context`, `/daily-review`, `/dashboard`, `/audit-skills`, `/diagnose`,
-`/ground-truth`, `/red-doctor`, `/adr-editor`, `/start`, `/triage`, `/hitl`,
-`/report-bug`, `/retake`, `/improve-codebase-architecture`,
-`/red-setup`, `/red-gains`, `/red-statusline`, `/implement`, `/tdd`, `/to-tickets`,
-`/redskilled`, `/to-spec`, `/zoom-out`, `/prototype`, `/verify`, `/code-review`,
-`/resolving-merge-conflicts`, `/branch-lock`, `/git-guardrails-claude-code`,
-`/migrate-to-shoehorn`, `/setup-pre-commit`, `/research`, `/ff`, `/reflect`,
-`/how`, `/what`, `/unslop`, `/to-questionnaire`, `/handoff`, `/writing-for-agents`, `/wizard`.
-
-The LLM Wiki routes ship with the `memory` plugin as `/memory:wiki-init` and
-`/memory:wiki`, not with `dev`, so they stay out of this inventory.
-
-### Where to look for an operational detail
+## Where to look for an operational detail
 
 | Question | Owner and reference |
 | --- | --- |
@@ -207,7 +193,7 @@ through `/memory:view`, `memory docs reference-graph`, and
 
 ## Standalone And Maintenance Routes
 
-- `/guard-process-birth` and `/guard-serialization` are path-declared briefs delivered on first touch of their governed source surfaces; they are invariant context, not operator-selected workflow routes.
+- `/guard-process-birth` and `/guard-serialization` declare file patterns for Worker and serialization changes. Their rules apply to those files. Check the host hook registration before relying on automatic delivery.
 - `/red-doctor` checks RedSkills adoption drift, including whether this router still
   covers the registered skill set, reports/fixes ADR 0098 tmp janitor hygiene, and
   runs the shared operational probe registry that fleet boot also consumes. It
@@ -247,7 +233,7 @@ through `/memory:view`, `memory docs reference-graph`, and
   repository-scoped.
 - TOON/TOONL operational reader changes are documentation-maintenance work:
   `/red-setup` owns the pinned `tq` host binary, `/red-doctor` verifies it, and
-  `/afk` plus `/daily-review` own the lane-reading examples.
+  `/afk` owns the lane-reading examples.
 - `/retake` reconstructs one Ticket's real state — PRs, branches, worktrees,
   uncommitted work, blocker, and retained **Session evidence** — then acts on it:
   requeue into `ready-for-agent`, adopt a hand-done branch through the no-agent
@@ -269,6 +255,8 @@ through `/memory:view`, `memory docs reference-graph`, and
   `/setup-pre-commit` are targeted utility routes.
 - `/code-review` is the two-axis diff review; hand-worked landing routes through
   `/retake`.
+- `/improve-codebase-architecture` explores structural changes across the codebase.
+- `/resolving-merge-conflicts` handles conflicting changes during a merge or rebase.
 - `/curate` is the interactive skill archive route.
 
 </supporting-info>
