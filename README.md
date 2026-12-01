@@ -28,7 +28,9 @@ For a published revision, install the runtime version declared in `runtime.toon`
 The `red-skills-*` commands must be on the host's PATH. Hooks and MCP declarations
 invoke installed commands; they do not download software or execute repository scripts.
 
-On this development branch, use the companion Redskilled checkout that reads [the operator catalog](plugins/dev/redskilled-skills.json). The release pins still identify the previous published pair. Older Workers read the public Claude manifest directly. Keep existing deployments on their pinned content until the compatible runtime ships and its version is pinned here. To expose all operator commands in a dedicated local marketplace, run `node scripts/prepare-skills.mjs --source <red-skills-checkout> --legacy-dev` from a compatible Redskilled checkout and register that composed checkout in the host. This preserves the `dev` namespace. Running the same command without `--legacy-dev` restores the daily profile.
+To upgrade from v4, install the complete Redskilled 5.0.0 package set, update the marketplace to this revision and start a fresh host session. Keep the project's existing `.red/config.yaml`. The daemon reads the operator catalog for native Workers and honors the existing Dev allowlist. A project-owned skill takes precedence when it shares a name with an installed skill.
+
+To expose all operator commands in a dedicated local marketplace, run `node scripts/prepare-skills.mjs --source <red-skills-checkout> --legacy-dev` from a compatible Redskilled checkout and register that composed checkout in the host. This preserves the `dev` namespace. Running the same command without `--legacy-dev` restores the daily profile.
 
 ### Optional Claude Code status bar
 
