@@ -310,8 +310,9 @@ blocker class plus next action.
 | `events_since` | read | **REFUSES (#4113).** AFK history events and Worker lane records after an opaque cursor, plus the next cursor. |
 | `deadend_audit` | read | **REFUSES (#4113).** Every stuck AFK pattern with its recommended cure: dangling claims, red PRs with dead owners, superseded PRs, executable Tickets carrying an active Current blocker, dependency blocks whose `req:*` targets all closed, human-queue age outliers, and stale worktrees. Cache-backed — repeated calls within the refresh window cost zero GitHub quota. Detection only. |
 
-`help` is the first call when operating a drain. Use `queue_status` when its
-answer calls for the tracker-backed queue census: zero eligible `ready-for-agent`
+Check [which tools answer today](#which-tools-answer-today-4113) before choosing a drain tool.
+On versions serving `help`, follow its suggested next call. When `queue_status` is
+available, use it for the tracker-backed queue census: zero eligible `ready-for-agent`
 entries with a non-empty open backlog is a flow bug to census, not a clean stop.
 Treat `degraded: true` as a failed census, even when both candidate arrays are
 empty; use the named `errors` instead of concluding that the queue is empty.

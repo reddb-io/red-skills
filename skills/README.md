@@ -2,18 +2,18 @@
 
 The revamp has two candidates. A is [work](work/SKILL.md), the single entry point. B exposes the eight sibling directories below. Each skill installs independently and receives the user's task in the active session.
 
-| What the user asks for | Skill |
-| --- | --- |
-| “Vamos decidir como fazer isso” | [decide](decide/SKILL.md) |
-| “Abre uma issue pra esse crash” | [issue](issue/SKILL.md) |
-| “Pega a #42 e implementa” | [build](build/SKILL.md) |
-| “Descobre por que trava” | [diagnose](diagnose/SKILL.md) |
-| “Só confirma se resolveu” | [prove](prove/SKILL.md) |
-| “Revisa esse diff” | [review-pr](review-pr/SKILL.md) |
-| “Abre o PR” | [open-pr](open-pr/SKILL.md) |
-| “Acompanha esse PR até ficar pronto” | [ready-pr](ready-pr/SKILL.md) |
+| Request | Skill | Result and possible handoff | Related marketplace guidance |
+| --- | --- | --- | --- |
+| “Vamos decidir como fazer isso” | [decide](decide/SKILL.md) | A decision or the remaining product question. If tracking is requested, pass the decision to `issue`. | [start](../plugins/dev/skills/engineering/start/SKILL.md) for a domain interview, [prototype](../plugins/dev/skills/engineering/prototype/SKILL.md) for a technical unknown. |
+| “Abre uma issue pra esse crash” | [issue](issue/SKILL.md) | A draft or issue URL with acceptance criteria. `build` can pick up a filed issue when implementation is requested. | [report-bug](../plugins/dev/skills/engineering/report-bug/SKILL.md) for structured bug intake, [to-tickets](../plugins/dev/skills/engineering/to-tickets/SKILL.md) for splitting a spec. |
+| “Pega a #42 e implementa” | [build](build/SKILL.md) | A change and evidence against its criteria. For a requested PR, pass the branch, evidence and issue to `open-pr`. | [implement](../plugins/dev/skills/engineering/implement/SKILL.md) for interactive spec execution, [tdd](../plugins/dev/skills/engineering/tdd/SKILL.md) for its test-first loop. |
+| “Descobre por que trava” | [diagnose](diagnose/SKILL.md) | A cause and a reproducible scenario. If a fix was requested, rerun that scenario after the change. | The [marketplace diagnose](../plugins/dev/skills/engineering/diagnose/SKILL.md) also covers instrumentation and difficult regressions. |
+| “Só confirma se resolveu” | [prove](prove/SKILL.md) | An observed result for the candidate. A failed check can seed `diagnose` if investigation is requested. | [ground-truth](../plugins/dev/skills/engineering/ground-truth/SKILL.md) defines evidence freshness, [verify](../plugins/dev/skills/engineering/verify/SKILL.md) drives the browser. |
+| “Revisa esse diff” | [review-pr](review-pr/SKILL.md) | Findings tied to a candidate. A behavioral finding can reuse evidence from `prove`. A review-only request ends with the findings. | [code-review](../plugins/dev/skills/engineering/code-review/SKILL.md) checks the diff against intent and repository standards. |
+| “Abre o PR” | [open-pr](open-pr/SKILL.md) | A new or existing PR URL and current status. `ready-pr` follows it if the user requested readiness. | [retake](../plugins/dev/skills/engineering/retake/SKILL.md) recovers tracked work and can adopt a branch through the runtime. |
+| “Acompanha esse PR até ficar pronto” | [ready-pr](ready-pr/SKILL.md) | The agreed endpoint for an existing PR. A new head can require fresh proof and review. Merge only when the user asks. | [retake](../plugins/dev/skills/engineering/retake/SKILL.md) resumes a ticket, [hitl](../plugins/dev/skills/engineering/hitl/SKILL.md) records a human decision in the queue. |
 
-An issue or PR number alone leaves the task open. “Implement #42 and open a PR” asks for two outcomes, in order. “What does ‘open a PR’ mean?” is a question about terminology. The user's requested action determines skill selection.
+Each pilot entry works independently. “Implement #42 and open a PR” uses `build` then `open-pr`, passing the evidence once. “Só rascunha a issue” ends with the draft. The links in the last column locate specialized instructions for maintainers comparing the two catalogs.
 
 ## Existing marketplace skills, A–Z
 
