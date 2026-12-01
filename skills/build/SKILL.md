@@ -1,12 +1,12 @@
 ---
 name: build
-description: "Implement a change the conversation or issue already defines. Use for a feature with agreed behavior or a bug with a chosen correction, e.g. “faz como combinamos no ticket” or “ship the fix described in the issue”."
+description: "Implement an agreed change. When an issue specifies the correction for a crash, own it through reproduction, patch and regression check. Use for requests like “aplica o que combinamos no ticket” or “ship the agreed fix”."
 ---
 
 # Implement a change
 
-For an issue, read its body, latest comments, links and acceptance criteria in the correct repository. If it only describes a failure and its expected behavior, start by reproducing it and isolating the cause (`diagnose` when installed). For a defined change, check whether someone is already working on it or has a PR. For an agreed local change, start from the behavior described in the conversation.
+Use the agreed change from the conversation, or read the issue and latest maintainer comments in the correct repository. Check its acceptance criteria, existing branches and PRs.
 
-For a reproducible bug, capture the failing behavior before changing it when practical. Implement the agreed slice, exercise the user’s entry point and review the resulting diff against the issue criteria. Report the change, evidence and any outstanding criterion.
+For an approved bug fix, use this procedure through verification. Reproduce the reported failure when practical, apply the chosen correction and rerun the same case alongside the behavior to preserve. Reopen the cause only if fresh evidence contradicts the issue’s explanation or the fix leaves the original failure in place. For a feature, implement the agreed slice and exercise the user’s entry point. Review the resulting diff against the criteria and report the evidence.
 
 A request to implement ends with the verified change on the working branch. If the user also asks for a PR, use the branch, evidence and issue reference to open it (`open-pr` when installed). Adopting a branch into the Redskilled queue is a separate operator request handled by `retake`. Use a closing keyword only when merging would fully resolve the issue.

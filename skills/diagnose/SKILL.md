@@ -1,11 +1,11 @@
 ---
 name: diagnose
-description: "Investigate an unexplained failure, including a crash reported in a numbered issue. Use when the user wants the cause, or asks for a fix and the ticket gives symptoms or a repro but leaves the correction open, e.g. “parou de abrir, dá um jeito?” or “track down this regression”."
+description: "Find the cause of an unexplained failure. Use for “parou de abrir, dá um jeito?” or “track down this regression” when the issue still needs investigation, or when fresh evidence contradicts the accepted explanation."
 ---
 
 # Diagnose a failure
 
-For a numbered issue, read its body and latest comments first. A maintainer may already have confirmed the cause and chosen a correction. If the request is to implement that correction, proceed with it (`build` when installed). A suggested cause still needs evidence.
+Read the report and latest comments. Name the unresolved question the investigation must answer. A suggested cause is a hypothesis to test. When the cause and correction are already agreed and consistent with the evidence, proceed directly with the requested implementation.
 
 Reproduce the reported failure through the affected entry point. Pin the version, inputs and observable symptom. Change one relevant condition at a time until evidence distinguishes the causes. Record a command, trace or observation that another person can repeat.
 

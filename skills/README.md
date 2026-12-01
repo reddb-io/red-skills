@@ -19,7 +19,7 @@ For “pega a #42 e resolve esse crash”, read the issue and latest comments. A
 
 The pilot project's `AGENTS.md` uses this instruction for issue-based work.
 
-> Em tarefas de uma issue, leia a issue primeiro. Se houver uma skill do projeto que corresponda ao trabalho descrito nela, carregue essa skill antes de editar.
+> Em tarefas de uma issue, leia o texto e os comentários antes de explorar o código. Carregue a skill da etapa atual. Para um crash com correção já escolhida na issue, use `build` até verificar o resultado. Se a issue traz apenas o sintoma, passos para reproduzir ou uma hipótese, use `diagnose` até resolver o pedido. Só reabra a investigação se a reprodução contrariar a explicação aceita ou se a correção falhar.
 
 Either pilot can also install [council](council/SKILL.md). “Chama o council para avaliar esse PR” requests independent assessments from three providers. The same request can concern a design decision before a diff exists.
 
