@@ -24,4 +24,4 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - uses: reddb-io/redskilled/.github/actions/content-quick-check@5d0a11edb21116d832b7c7412b2f35f3aab4ca4e
+      - uses: reddb-io/redskilled/.github/actions/content-quick-check@1c55a22e28bd0e1ff51fccbb3ae0abafa54e647a

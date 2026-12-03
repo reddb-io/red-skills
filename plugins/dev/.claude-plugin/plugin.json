@@ -1,6 +1,6 @@
 {
   "name": "dev",
-  "version": "5.0.0",
+  "version": "5.0.2",
   "description": "Decide, track issues, build, diagnose and verify changes, review diffs, open pull requests and follow them to readiness.",
   "mcpServers": "./.mcp.json",
   "skills": [

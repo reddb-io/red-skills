@@ -1,5 +1,6 @@
 ---
-description: Use for complex code changes: cross-module behavior, architectural decisions, risky migrations, security-sensitive paths, or simple-code escalations after failed validation.
+name: complex-code
+description: "Use for complex code changes: cross-module behavior, architectural decisions, risky migrations, security-sensitive paths, or simple-code escalations after failed validation."
 model: opus
 ---
 
