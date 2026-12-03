@@ -32,6 +32,8 @@ To upgrade from v4, install the complete Redskilled 5.0.0 package set, update th
 
 To expose all operator commands in a dedicated local marketplace, run `node scripts/prepare-skills.mjs --source <red-skills-checkout> --legacy-dev` from a compatible Redskilled checkout and register that composed checkout in the host. This preserves the `dev` namespace. Running the same command without `--legacy-dev` restores the daily profile.
 
+The [three Claude tier agents](plugins/dev/worker-agents/) belong to the operator profile and Redskilled's Claude implementer. Their names are `dev:simple-code`, `dev:complex-code` and `dev:validate`. Redskilled 5.0.0 operators should keep that release's pinned content until their runtime can project `worker-agents/`. In daily sessions, ask for the change directly. For an issue with an agreed correction, `build` handles implementation and the regression check.
+
 ### Optional Claude Code status bar
 
 The daily Dev plugin registers zero hooks in Claude Code and Codex. To show a compact Claude footer, install the companion runtime and merge this setting into `.claude/settings.json`. Start a new Claude Code session to see it.

@@ -1,5 +1,6 @@
 ---
-description: Use for validation-only work: fuzzy or semantic checks, contract review, fixture/schema sanity checks, and AFK task classification before code execution.
+name: validate
+description: "Use for validation-only work: fuzzy or semantic checks, contract review, fixture/schema sanity checks, and AFK task classification before code execution."
 model: haiku
 ---
 

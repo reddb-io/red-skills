@@ -1,5 +1,6 @@
 ---
-description: Use for simple, well-specified, single-scope code changes where the expected files and behavior are clear and the blast radius is small.
+name: simple-code
+description: "Use for simple, well-specified, single-scope code changes where the expected files and behavior are clear and the blast radius is small."
 model: sonnet
 ---
 
