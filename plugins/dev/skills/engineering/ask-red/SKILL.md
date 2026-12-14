@@ -19,8 +19,9 @@ default lane, one exception lane, and several on-ramps that feed those lanes.
 For the default Dev plugin in Claude Code, Codex or Redcode, match the requested result to the installed skill.
 Issue drafting or filing uses `issue`, implementing a defined change uses `build`,
 and opening, reviewing and following a PR use `open-pr`, `review-pr` and
-`ready-pr` respectively. Design, troubleshooting and checking an existing
+`ready-pr` respectively. Product and architecture decisions, troubleshooting and checking an existing
 change use `decide`, `diagnose` and `prove`. A PR number alone does not choose the route.
+Use `design-system` for desktop and web screen blueprints, density, motion and component choices grounded in the current app. An agreed UI change stays in `build` through verification.
 Revisiting a past decision in the daily profile uses `decide`. Updating what was agreed for a ticket uses `issue`. Reserve the marketplace's `/adr-editor` for explicit maintenance of the legacy ADR collection.
 For a crash in a numbered issue, choose from the ticket and latest comments before inspecting the implementation. An unexplained symptom or hypothesis calls for `diagnose`. An agreed correction stays in `build` through the regression check. Reopen investigation if the observed behavior contradicts the accepted explanation or the original failure persists.
 Use `prove` to reproduce behavior, `review-pr` for findings on the diff, and

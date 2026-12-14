@@ -2,7 +2,7 @@
   "name": "@reddb-io/red-skills-dev",
   "version": "5.0.2",
   "private": true,
-  "description": "Decide, track issues, build, diagnose and verify changes, review diffs, open pull requests and follow them to readiness.",
+  "description": "Decide, track issues, build, diagnose, use a design system, verify changes, review diffs and manage pull requests.",
   "license": "Apache-2.0",
   "homepage": "https://github.com/reddb-io/red-skills",
   "repository": {

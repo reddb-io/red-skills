@@ -1,6 +1,6 @@
 # Choosing the Dev skills
 
-The [daily catalog](../skills/README.md) has eight installable folders. [Council](../plugins/dev/optional/council/SKILL.md) adds one explicit request for independent opinions. The [Dev manifest](../plugins/dev/.claude-plugin/plugin.json) installs the eight. The [Redskilled compatibility catalog](../plugins/dev/redskilled-skills.json) supplies the released 50 to Workers and the explicit operator profile.
+The [daily catalog](../skills/README.md) lists the skills installed by the [Dev manifest](../plugins/dev/.claude-plugin/plugin.json). [Council](../plugins/dev/optional/council/SKILL.md) adds one explicit request for independent opinions. The [Redskilled compatibility catalog](../plugins/dev/redskilled-skills.json) supplies the released 50 to Workers and the explicit operator profile.
 
 ## What we adapted
 

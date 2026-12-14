@@ -1,7 +1,7 @@
 {
   "name": "dev",
   "version": "5.0.2",
-  "description": "Decide, track issues, build, diagnose and verify changes, review diffs, open pull requests and follow them to readiness.",
+  "description": "Decide, track issues, build, diagnose, use a design system, verify changes, review diffs and manage pull requests.",
   "author": {
     "name": "reddb.io",
     "url": "https://github.com/reddb-io"
@@ -23,8 +23,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "RedSkills Dev",
-    "shortDescription": "Decide, track issues, build, diagnose and verify changes, review diffs, open pull requests and follow them to readiness.",
-    "longDescription": "Decide, track issues, build, diagnose and verify changes, review diffs, open pull requests and follow them to readiness.",
+    "shortDescription": "Decide, track issues, build, diagnose, use a design system, verify changes, review diffs and manage pull requests.",
+    "longDescription": "Decide, track issues, build, diagnose, use a design system, verify changes, review diffs and manage pull requests.",
     "developerName": "reddb.io",
     "category": "Developer Tools",
     "capabilities": [

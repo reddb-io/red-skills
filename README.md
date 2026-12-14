@@ -9,7 +9,9 @@ package publishing. Existing npm package names remain unchanged.
 
 ## Skills for local coding sessions
 
-Installing the `dev` plugin exposes the [eight daily skills](skills/README.md). Their source is flat under [skills/core](plugins/dev/skills/core/). To add [council](plugins/dev/optional/council/SKILL.md), copy the entire `plugins/dev/optional/council` folder into your host’s skills directory and start a fresh session. The Dev package also carries it at `optional/council/`.
+Installing the `dev` plugin exposes the [daily skills](skills/README.md). Their source is flat under [skills/core](plugins/dev/skills/core/). To add [council](plugins/dev/optional/council/SKILL.md), copy the entire `plugins/dev/optional/council` folder into your host’s skills directory and start a fresh session. The Dev package also carries it at `optional/council/`.
+
+For UI work, ask [design-system](plugins/dev/skills/core/design-system/SKILL.md) “Como montar o mesmo dashboard no desktop e na web?” Try the [three-run example](plugins/dev/skills/core/design-system/blueprints/dashboard.md) with synthetic data and compare the results. The skill uses local APIs and examples, and works without an MCP server. Copy the whole skill folder when installing it individually.
 
 | Host | Personal destination | Example request |
 | --- | --- | --- |

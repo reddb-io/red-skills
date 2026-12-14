@@ -1,0 +1,3 @@
+interface:
+  display_name: "Design System"
+  short_description: "Choose and compose UI components, density and motion for desktop and web. Use for design system lookups, screen blueprints or UI reviews, e.g. 'monta um dashboard desktop' or 'qual componente usar aqui?'."
