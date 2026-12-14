@@ -1,12 +1,29 @@
 ---
 name: design-system
 working-mode: interactive
-description: "Find and compose UI components and tokens from the project's design system. Use for questions like 'qual componente usar aqui?', 'como ligar esses filtros?' or 'check this screen against our design system'."
+description: "Choose and compose UI components, density and motion for desktop and web. Use for design system lookups, screen blueprints or UI reviews, e.g. 'monta um dashboard desktop' or 'qual componente usar aqui?'."
 ---
 
 # Use the project's design system
 
-Start with the interaction the user needs and the application that owns it. For a question, explain the choice and show the smallest example supported by local evidence without editing files. For an implementation or review, apply the same lookup to the requested change.
+Identify the task, the surface (desktop app, web app or public page) and the renderer. A wide browser window is still a browser. A desktop app can use a web renderer. For a question, explain the choice and show the smallest example supported by local evidence without editing files. For implementation or review, apply that choice to the requested change.
+
+## Start with the screen
+
+Read only the relevant blueprint. For a single control, skip the screen guides and check the local value, event, focus and error behavior. Each example uses synthetic data and works as guidance without a service or account.
+
+| User goal | Blueprint |
+| --- | --- |
+| Arrange navigation, tools and a resizable workspace | [Application shell](blueprints/application-shell.md) |
+| Filter a table, chart and KPIs together on desktop or web | [Dashboard](blueprints/dashboard.md) |
+| Search, select and inspect records | [Data explorer](blueprints/data-explorer.md) |
+| Save preferences and preview changes | [Settings](blueprints/settings.md) |
+| Edit a field inline or validate a group of fields | [Forms](blueprints/forms.md) |
+| Publish a discoverable page with an interactive demo | [Marketing](blueprints/marketing.md) |
+
+Preserve explicit user preferences. Desktop apps and dashboards on either platform start at `tiny` or `compact`. With no preference or established dense default, use `compact`. Allow `tiny` for maximum visible rows. Keep touch targets usable, support keyboard focus and honor reduced motion. Never infer density from window width.
+
+Resolve links relative to this skill. If a host exposes only `SKILL.md`, follow its symlink or look in `plugins/dev/skills/core/design-system/` in a matching local RedSkills checkout. If neither is available, use the rules here with the project's own examples and disclose the missing reference.
 
 ## Find what this app can use
 
@@ -25,11 +42,14 @@ If an authorized design system MCP is already configured, inspect its read-only 
 
 When sources disagree, follow the installed API and flag the mismatch. If a component is missing, check for an existing composition before proposing a new dependency. If the guide is missing, use nearby calls, types and tests. If no system is evident, name what is missing and ask for the local entry point only if needed. Never invent an import, install a server or upgrade dependencies during lookup.
 
-## Compose and verify
+## Choose the guidance you need
 
-- **Foundation.** Locate the style entry point or native theme setup. Reuse semantic tokens and inherit the app's theme, color mode, density and motion preferences. Check contrast, hover, visible keyboard focus and reduced motion in the supported modes.
-- **Controls.** Confirm value ownership, events, accessible labels, keyboard behavior and disabled or error states. Check React and Svelte bindings separately. For plain JavaScript, distinguish shared logic from rendering. For Rust, test the native implementation separately from a web preview.
-- **Inline editing.** Look for an existing editor before combining a label and input. An empty value still needs a discoverable edit action. Test keyboard entry, invalid input, cancel and focus return.
-- **Composition.** For a period filter driving a table, chart and KPI, keep one applied range. Derive all three from the same filtered data or query parameters. When the design calls for an Apply button, editing a draft should leave all three unchanged. Exercise Apply, an empty result and Reset. Check that all three agree after each action.
+- For visual decisions, read [foundations](references/foundations.md), [density](references/density.md) or [motion](references/motion.md). Match these concepts to values the installed system supports.
+- For component tradeoffs, state ownership and review, consult [control selection](references/component-selection.md), [composition](references/composition.md), [accessibility](references/accessibility.md) or [common mistakes](references/anti-patterns.md) as needed.
+- For an implementation, select the actual target. [JavaScript](implementations/javascript.md) covers shared logic, [CSS](implementations/css.md) covers visual setup, [React](implementations/react.md) and [Svelte](implementations/svelte.md) cover web bindings, and [Rust / GPUI](implementations/gpui.md) covers native views and web previews. Verify support per target.
 
-Point to the evidence available to the reader and state what remains unverified. Use only generic terms in external searches. Keep private repository and package names, paths, source, credentials and internal links out of public output, including commits and pull requests. Use synthetic examples for public explanations.
+## Verify and share
+
+When implementing a change, exercise the requested path and one failure or recovery path. Identify who owns the state, what the user observes and what you could actually verify. Report gaps per target.
+
+For open source work, make the example reproducible from the public checkout. Include the public setup or test command when verified, synthetic input, expected result and a way to reset. Keep private repository and package names, paths, code, credentials and internal links out of public output, commits and pull requests. Use only generic terms in external searches. Never require a private guide, MCP server or account to follow a public example.

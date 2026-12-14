@@ -8,7 +8,7 @@ description: "Implement an agreed change. When an issue specifies the correction
 
 Use the agreed change from the conversation, or read the issue and latest maintainer comments in the correct repository. Check its acceptance criteria, existing branches and PRs.
 
-For UI changes, use `design-system` when installed to check the app's existing components, tokens and composition patterns. Keep implementation and verification in this flow.
+For UI changes, use `design-system` when installed to check the app's existing components and tokens. For a whole screen, select the matching desktop or web blueprint and exercise its scenario with local data. Keep implementation and verification in this flow.
 
 For an approved bug fix, use this procedure through verification. Reproduce the reported failure when practical, apply the chosen correction and rerun the same case alongside the behavior to preserve. Reopen the cause only if fresh evidence contradicts the issue’s explanation or the fix leaves the original failure in place. For a feature, implement the agreed slice and exercise the user’s entry point. Review the resulting diff against the criteria and report the evidence.
 

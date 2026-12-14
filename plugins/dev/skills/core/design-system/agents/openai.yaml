@@ -1,3 +1,3 @@
 interface:
   display_name: "Design System"
-  short_description: "Find and compose UI components and tokens from the project's design system. Use for questions like 'qual componente usar aqui?', 'como ligar esses filtros?' or 'check this screen against our design system'."
+  short_description: "Choose and compose UI components, density and motion for desktop and web. Use for design system lookups, screen blueprints or UI reviews, e.g. 'monta um dashboard desktop' or 'qual componente usar aqui?'."

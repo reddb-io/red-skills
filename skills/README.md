@@ -8,7 +8,7 @@ The Dev plugin installs the skills below. Pick a skill by the outcome you want. 
 | “Registra isso na #42” | [issue](../plugins/dev/skills/core/issue/SKILL.md) | The existing issue reflects the agreement and acceptance criteria. Asking for a draft keeps it in chat. |
 | “Aplica a correção combinada na #42” | [build](../plugins/dev/skills/core/build/SKILL.md) | The change on the branch, exercised against the issue's acceptance criteria. |
 | “Descobre por que trava quando reabre” | [diagnose](../plugins/dev/skills/core/diagnose/SKILL.md) | A reproduced cause, or a verified correction when a fix was requested. |
-| “Qual componente usar para filtrar a tabela e o gráfico por período?” | [design-system](../plugins/dev/skills/core/design-system/SKILL.md) | A component and composition pattern checked against the app’s installed API, or a clear gap in the available evidence. |
+| “Qual componente usar para filtrar a tabela e o gráfico por período?” | [design-system](../plugins/dev/skills/core/design-system/SKILL.md) | A screen blueprint or component choice checked against the app’s installed API, plus any gaps. |
 | “Disseram que corrigiram. Confere no app?” | [prove](../plugins/dev/skills/core/prove/SKILL.md) | An observation from the affected interface on the candidate, including what still fails. |
 | “Revisa o diff desse PR contra a issue” | [review-pr](../plugins/dev/skills/core/review-pr/SKILL.md) | Findings supported by the diff, the issue and repository conventions. |
 | “Sobe esse branch e abre o PR” | [open-pr](../plugins/dev/skills/core/open-pr/SKILL.md) | The new or existing PR URL, linked issue and verification evidence. |
@@ -23,6 +23,12 @@ For **“pega a #42 e resolve esse crash”**, read the issue and latest comment
 ## Optional Council
 
 “Chama o council pra essa decisão” requests independent opinions on a design. The same request can target a diff. Install [council](../plugins/dev/optional/council/SKILL.md) separately if you use this workflow. It reports which providers actually participated. An ordinary review goes straight to `review-pr`.
+
+## Desktop and web UI
+
+Use [design-system](../plugins/dev/skills/core/design-system/SKILL.md) for the [application shell](../plugins/dev/skills/core/design-system/blueprints/application-shell.md), [dashboard](../plugins/dev/skills/core/design-system/blueprints/dashboard.md), [data explorer](../plugins/dev/skills/core/design-system/blueprints/data-explorer.md), [settings](../plugins/dev/skills/core/design-system/blueprints/settings.md), [forms](../plugins/dev/skills/core/design-system/blueprints/forms.md) or a [public product page](../plugins/dev/skills/core/design-system/blueprints/marketing.md). Each blueprint includes a scenario contributors can reproduce without private services.
+
+Desktop apps and dashboards on either platform start at `tiny` or `compact`. Respect the user’s [density preference](../plugins/dev/skills/core/design-system/references/density.md). Use `compact` when no preference or dense product default is available.
 
 ## Install and explore
 
