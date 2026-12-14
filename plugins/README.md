@@ -1,6 +1,6 @@
 # Marketplace skill index
 
-The index below covers the Redskilled operator profile and the other plugins. Drafts are marked separately. The [eight default Dev skills](../skills/README.md) have their own index.
+The index below covers the Redskilled operator profile and the other plugins. Drafts are marked separately. The [default Dev skills](../skills/README.md) have their own index.
 
 - [adr-editor](dev/skills/engineering/adr-editor/SKILL.md) · dev, legacy ADR collection maintenance. In the daily profile, `decide` revisits the choice and `issue` records task-specific agreements.
 - [afk](dev/skills/engineering/afk/SKILL.md) · dev

@@ -1,6 +1,6 @@
 # Dev skills for local coding sessions
 
-The Dev plugin installs the eight skills below. Pick a skill by the outcome you want. A session can start anywhere in the table.
+The Dev plugin installs the skills below. Pick a skill by the outcome you want. A session can start anywhere in the table.
 
 | What you say | Skill | Where it stops |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ The Dev plugin installs the eight skills below. Pick a skill by the outcome you 
 | “Registra isso na #42” | [issue](../plugins/dev/skills/core/issue/SKILL.md) | The existing issue reflects the agreement and acceptance criteria. Asking for a draft keeps it in chat. |
 | “Aplica a correção combinada na #42” | [build](../plugins/dev/skills/core/build/SKILL.md) | The change on the branch, exercised against the issue's acceptance criteria. |
 | “Descobre por que trava quando reabre” | [diagnose](../plugins/dev/skills/core/diagnose/SKILL.md) | A reproduced cause, or a verified correction when a fix was requested. |
+| “Qual componente usar para filtrar a tabela e o gráfico por período?” | [design-system](../plugins/dev/skills/core/design-system/SKILL.md) | A component and composition pattern checked against the app’s installed API, or a clear gap in the available evidence. |
 | “Disseram que corrigiram. Confere no app?” | [prove](../plugins/dev/skills/core/prove/SKILL.md) | An observation from the affected interface on the candidate, including what still fails. |
 | “Revisa o diff desse PR contra a issue” | [review-pr](../plugins/dev/skills/core/review-pr/SKILL.md) | Findings supported by the diff, the issue and repository conventions. |
 | “Sobe esse branch e abre o PR” | [open-pr](../plugins/dev/skills/core/open-pr/SKILL.md) | The new or existing PR URL, linked issue and verification evidence. |
