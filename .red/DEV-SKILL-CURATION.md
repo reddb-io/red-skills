@@ -8,9 +8,11 @@ Take “pega a #42 e resolve esse crash”. Read the issue for the agreed behavi
 
 | Source | Choice in Red Skills |
 | --- | --- |
-| [Matt Pocock’s engineering skills](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering) | Use the team’s domain language in a decision, slice an issue into independently demonstrable changes, and review the diff against the agreed behavior and repository conventions. A durable change goes into the contract people consult today. |
-| [Lauren Tan (@poteto), pstack](https://github.com/cursor/plugins/tree/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack) | Let a cheap prototype settle a design question. Reproduce a failure at the caller’s interface and use the same path after the change. For a behavioral review finding, say what was actually observed. |
+| [Matt Pocock’s engineering skills](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering) | Use the team’s domain language to make decisions and slice GitHub issues into independently demonstrable changes. |
+| [Lauren Tan (@poteto), pstack](https://github.com/cursor/plugins/tree/main/pstack) | Settle technical questions with a prototype, preserve rules in code and executable checks, and substantiate review findings. Red Dev adopts these practices in its existing skills and requires removal of added explanatory source comments. |
 | [Theo Browne, tstack](https://github.com/t3dotgg/tstack/tree/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills) | Put phrases people say into descriptions. Preserve the distinction between asking for findings, publishing a PR and following it to readiness. Convene a council only when requested and identify its actual participants. |
+
+The Pstack guide allows written plans on request and includes specific comment exceptions. Red Dev keeps planning in chat or the requested issue and preserves required legal notices and tool directives in source. [Pstack design guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md) · [No comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md) · [Comment Sicko](https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md) · [Interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md)
 
 ## What happens to the old Dev catalog
 

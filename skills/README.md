@@ -4,13 +4,13 @@ The Dev plugin installs the skills below. Pick a skill by the outcome you want. 
 
 | What you say | Skill | Where it stops |
 | --- | --- | --- |
-| “Essa decisão antiga ainda faz sentido?” | [decide](../plugins/dev/skills/core/decide/SKILL.md) | A choice with its reason, or the question only the maintainer can settle. An agreed change can update the current contract in place. |
+| “Essa decisão antiga ainda faz sentido?” | [decide](../plugins/dev/skills/core/decide/SKILL.md) | A choice tested against current code or a disposable prototype, or the question only the maintainer can settle. |
 | “Registra isso na #42” | [issue](../plugins/dev/skills/core/issue/SKILL.md) | The existing issue reflects the agreement and acceptance criteria. Asking for a draft keeps it in chat. |
 | “Aplica a correção combinada na #42” | [build](../plugins/dev/skills/core/build/SKILL.md) | The change on the branch, exercised against the issue's acceptance criteria. |
 | “Descobre por que trava quando reabre” | [diagnose](../plugins/dev/skills/core/diagnose/SKILL.md) | A reproduced cause, or a verified correction when a fix was requested. |
 | “Qual componente usar para filtrar a tabela e o gráfico por período?” | [design-system](../plugins/dev/skills/core/design-system/SKILL.md) | A screen blueprint or component choice checked against the app’s installed API, plus any gaps. |
 | “Disseram que corrigiram. Confere no app?” | [prove](../plugins/dev/skills/core/prove/SKILL.md) | An observation from the affected interface on the candidate, including what still fails. |
-| “Revisa o diff desse PR contra a issue” | [review-pr](../plugins/dev/skills/core/review-pr/SKILL.md) | Findings supported by the diff, the issue and repository conventions. |
+| “Revisa o diff desse PR contra a issue” | [review-pr](../plugins/dev/skills/core/review-pr/SKILL.md) | One review in chat with code and check evidence. Added explanatory source comments require a fix. |
 | “Sobe esse branch e abre o PR” | [open-pr](../plugins/dev/skills/core/open-pr/SKILL.md) | The new or existing PR URL, linked issue and verification evidence. |
 | “Acompanha esse PR até ficar pronto pra eu revisar” | [ready-pr](../plugins/dev/skills/core/ready-pr/SKILL.md) | The requested state of checks, feedback and readiness. Merging takes an explicit request. |
 
@@ -19,6 +19,12 @@ For **“pega a #42 e resolve esse crash”**, read the issue and latest comment
 > Em tarefas de uma issue, leia o texto e os comentários antes de explorar o código. Carregue a skill da etapa atual. Para um crash com correção já escolhida na issue, use `build` até verificar o resultado. Se a issue traz apenas o sintoma, passos para reproduzir ou uma hipótese, use `diagnose` até resolver o pedido. Só reabra a investigação se a reprodução contrariar a explicação aceita ou se a correção falhar.
 
 “Implementa a #42 e abre um PR” uses `build` then `open-pr`. Pass the issue, branch and evidence once. A verification performed while building is part of `build`. A separate request for evidence on an existing candidate selects `prove`.
+
+## How Dev handles decisions and reviews
+
+Current code and the configuration it consumes are the source of truth for implemented behavior. Tests and fresh runs check that behavior. An issue records the requested outcome. Conversation, PR history and existing ADRs can explain why a choice was made. Daily planning stays in the conversation and uses code or a disposable prototype to answer technical questions. A requested issue records only the outcome and how to verify it.
+
+Write source changes with clear names and structure. Use types, constraints or tests to carry rules the program must uphold. Explanatory comments, prose docstrings, TODOs and commented-out code are review blockers. Preserve required legal notices and tool directives. Review findings go in chat with file and line references. If asked to publish a review summary, put it in the PR description.
 
 ## Optional Council
 

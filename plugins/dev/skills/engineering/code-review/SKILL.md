@@ -41,11 +41,13 @@ Anything in the repo that documents how code should be written. Common locations
 - `CLAUDE.md`, `AGENTS.md`
 - `CONTRIBUTING.md`
 - `.red/CONTEXT.md`, `.red/CONTEXT-MAP.md`, per-context `.red/CONTEXT.md` files
-- `.red/adr/` (architectural decisions are standards)
+- Existing ADRs for historical rationale. Verify claims about current behavior against code, active configuration and checks.
 - `.editorconfig`, `eslint.config.*`, `biome.json`, `prettier.config.*`, `tsconfig.json` (machine-enforced standards — note them but don't re-check what tooling already checks)
 - Any `STYLE.md`, `STANDARDS.md`, `STYLEGUIDE.md`, or similar at the repo root or under `docs/`
 
 Collect the list of files. The **Standards** sub-agent will read them and also apply the always-on Fowler smell baseline (see `<supporting-info>`).
+
+Check the diff for added explanatory source comments, prose docstrings, TODOs and commented-out code. Mark these as required fixes and ask for clearer code or an executable check for any rule they describe. Preserve required legal notices and markers consumed by tooling.
 
 ### 4. Spawn both sub-agents in parallel
 
@@ -70,7 +72,7 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate so the user can see them independently.
 
-End with a one-line summary: total findings per axis, and the worst single issue (if any) flagged.
+Verify behavior claims on the candidate through code and an executable check when practical. Return the review in chat with file and line references. Put a requested publication of the review summary in the PR description. End with the total findings per axis and the most consequential finding.
 
 </what-to-do>
 

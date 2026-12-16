@@ -6,7 +6,7 @@ description: "Use when the user wants evidence that existing behavior or a candi
 
 # Verify behavior
 
-Identify the candidate and write down the observable outcome. Exercise the actual entry point. For a CLI that writes a file, inspect both the exit result and file contents. For a desktop persistence bug, use the affected control and reopen the app. Test on a disposable fixture when the operation would alter user data.
+Identify the candidate and the observable outcome. Exercise the actual entry point on that candidate with its active configuration. For a CLI that writes a file, inspect both the exit result and file contents. For a desktop persistence bug, use the affected control and reopen the app. Test on a disposable fixture when the operation would alter user data.
 
 Read the state again after the action. After a reload or navigation, find the control again by role and name before using it as evidence. When the Redskilled operator profile is available, `ground-truth` covers evidence freshness and `verify` supplies the browser procedure for a CDP target. A native desktop or CLI check uses its own entry point.
 
