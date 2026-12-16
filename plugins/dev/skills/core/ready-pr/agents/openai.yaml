@@ -1,3 +1,3 @@
 interface:
   display_name: "Ready Pr"
-  short_description: "Use for an existing pull request when the user says \"retoma esse PR\", \"acompanha até ficar pronto\", \"full stop nesse PR\", \"full send nesse PR\" or \"merge when green\". Carry it to the requested endpoint."
+  short_description: "Use for an existing pull request when the user says \"pick up this PR\", \"follow it until it is ready\", \"full stop on this PR\", \"full send this PR\" or \"merge when green\". Carry it to the requested endpoint."

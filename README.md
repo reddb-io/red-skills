@@ -11,7 +11,7 @@
 
 **RedSkills is the [RedDB](https://reddb.io) marketplace for coding agents.** Start with `dev` to take work from a product decision or GitHub issue through implementation, verification, review, and delivery. Ask for the result in your own words. Each skill has a clear place to stop.
 
-> “Pega a #42 e resolve esse crash. Deixa o PR pronto pra eu revisar.”
+> “Fix the crash in #42 and get the PR ready for my review.”
 
 The agent reads the issue and the latest maintainer decisions. It reproduces the crash through the affected entry point, implements the agreed fix, and proves it on the candidate it ships. If the cause is still open, it investigates first. The request ends with a PR ready for review.
 
@@ -57,16 +57,16 @@ flowchart TD
 
 | When you say | Dev reaches for | What comes back |
 | --- | --- | --- |
-| “Desafia esse plano.” | [`decide`](plugins/dev/skills/core/decide/SKILL.md) | Code and configuration first. Any choice that still changes the plan comes in a numbered round with a recommendation. |
-| “Registra na #42 o que a gente combinou.” | [`issue`](plugins/dev/skills/core/issue/SKILL.md) | The existing issue updated with the outcome and observable acceptance criteria. |
-| “Aplica a correção que combinaram na #42.” | [`build`](plugins/dev/skills/core/build/SKILL.md) | The agreed change and a check through the affected entry point. |
-| “Descobre por que o app fecha sozinho.” | [`diagnose`](plugins/dev/skills/core/diagnose/SKILL.md) | The cause supported by a reproduction, plus the fix if requested. |
-| “Qual componente encaixa nessa tela?” | [`design-system`](plugins/dev/skills/core/design-system/SKILL.md) | A choice grounded in the app's components, tokens, and actual renderer. |
-| “Confere se resolveu no app.” | [`prove`](plugins/dev/skills/core/prove/SKILL.md) | The candidate, the action, and what the app actually did. |
-| “Revisa esse diff contra a issue.” | [`review-pr`](plugins/dev/skills/core/review-pr/SKILL.md) | Consolidated findings tied to the candidate, with consequences and evidence. |
-| “Chama o council pra esse PR.” | [`council`](plugins/dev/skills/core/council/SKILL.md) | An independent panel on the same candidate, with the actual models and providers identified. |
-| “Abre um PR pra essa mudança.” | [`open-pr`](plugins/dev/skills/core/open-pr/SKILL.md) | A PR linked to the work, with verification tied to the full SHA. |
-| “Acompanha esse PR até ficar pronto.” | [`ready-pr`](plugins/dev/skills/core/ready-pr/SKILL.md) | Checks, feedback, and readiness on the current head. |
+| “Challenge this plan.” | [`decide`](plugins/dev/skills/core/decide/SKILL.md) | Code and configuration first. Any choice that still changes the plan comes in a numbered round with a recommendation. |
+| “Record what we agreed in #42.” | [`issue`](plugins/dev/skills/core/issue/SKILL.md) | The existing issue updated with the outcome and observable acceptance criteria. |
+| “Apply the fix agreed in #42.” | [`build`](plugins/dev/skills/core/build/SKILL.md) | The agreed change and a check through the affected entry point. |
+| “Find out why the app keeps closing.” | [`diagnose`](plugins/dev/skills/core/diagnose/SKILL.md) | The cause supported by a reproduction, plus the fix if requested. |
+| “Which component fits this screen?” | [`design-system`](plugins/dev/skills/core/design-system/SKILL.md) | A choice grounded in the app's components, tokens, and actual renderer. |
+| “Check that the fix works in the app.” | [`prove`](plugins/dev/skills/core/prove/SKILL.md) | The candidate, the action, and what the app actually did. |
+| “Review this diff against the issue.” | [`review-pr`](plugins/dev/skills/core/review-pr/SKILL.md) | Consolidated findings tied to the candidate, with consequences and evidence. |
+| “Run council on this PR.” | [`council`](plugins/dev/skills/core/council/SKILL.md) | An independent panel on the same candidate, with the actual models and providers identified. |
+| “Open a PR for this change.” | [`open-pr`](plugins/dev/skills/core/open-pr/SKILL.md) | A PR linked to the work, with verification tied to the full SHA. |
+| “Follow this PR until it is ready.” | [`ready-pr`](plugins/dev/skills/core/ready-pr/SKILL.md) | Checks, feedback, and readiness on the current head. |
 
 ### How RedDB works
 
@@ -79,9 +79,9 @@ flowchart TD
 
 | Request | Endpoint |
 | --- | --- |
-| “Implementa a #42 e abre um PR.” | A verified branch and an open PR. |
-| “Full stop na #42.” | Implement, verify, open or reuse the PR, then follow through until it is ready for your review. |
-| “Full send na #42.” | Follow through to merge once the verified head satisfies the repository's branch rules. |
+| “Implement #42 and open a PR.” | A verified branch and an open PR. |
+| “Full stop on #42.” | Implement, verify, open or reuse the PR, then follow through until it is ready for your review. |
+| “Full send on #42.” | Follow through to merge once the verified head satisfies the repository's branch rules. |
 
 For a PR that already exists, start at `ready-pr`. The [delivery procedure](plugins/dev/skills/core/build/references/pr-delivery.md) explains how the skills hand off evidence and handle a moving head.
 

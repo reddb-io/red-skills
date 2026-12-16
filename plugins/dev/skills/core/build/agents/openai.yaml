@@ -1,3 +1,3 @@
 interface:
   display_name: "Build"
-  short_description: "Implement an agreed change. When an issue specifies the correction for a crash, own it through reproduction, patch and regression check. Use for \"aplica o que combinamos no ticket\" or a new change requested through delivery, such as \"full stop na #42\" or \"full send this change\"."
+  short_description: "Implement an agreed change. When an issue specifies the correction for a crash, own it through reproduction, patch and regression check. Use for \"apply the fix we agreed on\" or a new change requested through delivery, such as \"full stop on #42\" or \"full send this change\"."

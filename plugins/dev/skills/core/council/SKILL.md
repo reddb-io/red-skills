@@ -1,7 +1,7 @@
 ---
 name: council
 working-mode: interactive
-description: "Convene an independent panel when the user asks “chama o council pra essa decisão”, “pede um parecer de vários modelos nesse PR” or “run council on this PR”."
+description: "Convene an independent panel when the user asks “call a council on this decision”, “get a multi-model review of this PR” or “run council on this PR”."
 ---
 
 # Convene a council

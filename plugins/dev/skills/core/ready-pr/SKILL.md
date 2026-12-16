@@ -1,7 +1,7 @@
 ---
 name: ready-pr
 working-mode: interactive
-description: "Use for an existing pull request when the user says “retoma esse PR”, “acompanha até ficar pronto”, “full stop nesse PR”, “full send nesse PR” or “merge when green”. Carry it to the requested endpoint."
+description: "Use for an existing pull request when the user says “pick up this PR”, “follow it until it is ready”, “full stop on this PR”, “full send this PR” or “merge when green”. Carry it to the requested endpoint."
 ---
 
 # Follow a pull request
@@ -18,4 +18,4 @@ Resolve automated and human feedback against the current code and checks. Keep s
 
 Read the live head immediately before changing readiness. If it moved, repeat verification before marking ready. Read it again with the draft state immediately after. If a concurrent push left a newer unverified head ready because of your mutation, restore the draft and revalidate. If restoration fails, report the state and stop before merge.
 
-Merge only when requested, all applicable gates pass and the merge operation can require the verified head, such as `gh pr merge --match-head-commit <sha>`. After marking ready or merging, report the verified SHA, checks run, GitHub state and any remaining approvals. A request to “deixar pronto” ends at readiness.
+Merge only when requested, all applicable gates pass and the merge operation can require the verified head, such as `gh pr merge --match-head-commit <sha>`. After marking ready or merging, report the verified SHA, checks run, GitHub state and any remaining approvals. A request to “get it ready” ends at readiness.

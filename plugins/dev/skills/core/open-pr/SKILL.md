@@ -1,7 +1,7 @@
 ---
 name: open-pr
 working-mode: interactive
-description: "Use when the user asks to file a pull request from a change or branch, e.g. “abre um PR”, “sobe esse branch e cria o PR” or “file a pull request”."
+description: "Use when the user asks to file a pull request from a change or branch, e.g. “open a PR”, “push this branch and open a PR” or “file a pull request”."
 ---
 
 # Open a pull request
