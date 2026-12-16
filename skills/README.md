@@ -14,12 +14,13 @@ The Dev plugin installs the skills below. Pick a skill by the outcome you want. 
 | “Review this PR diff against the issue” | [review-pr](../plugins/dev/skills/core/review-pr/SKILL.md) | One review in chat with code and check evidence. Added explanatory source comments require a fix. |
 | “Push this branch and open a PR” | [open-pr](../plugins/dev/skills/core/open-pr/SKILL.md) | The new or existing PR URL, linked issue and verification evidence. |
 | “Follow this PR until it is ready for my review” | [ready-pr](../plugins/dev/skills/core/ready-pr/SKILL.md) | The requested state of checks, feedback and readiness. Merging takes an explicit request. |
+| “Full stop on #42” | [full-stop](../plugins/dev/skills/core/full-stop/SKILL.md) | A verified pull request ready for the maintainer to review. |
 
 For **“fix the crash in #42”**, read the issue and latest comments first. An agreed correction selects `build` through the regression check. A symptom or an unconfirmed hypothesis selects `diagnose`. Reopen the investigation if the reproduction contradicts the accepted explanation or the fix fails. Projects using this convention can put this short instruction in `AGENTS.md`:
 
 > For issue work, read the issue and its comments before exploring the code. Load the skill for the current task. When the issue specifies the agreed fix for a crash, use `build` through verification. When it provides symptoms, reproduction steps, or an unconfirmed hypothesis, use `diagnose`. Reopen the investigation if reproduction contradicts the accepted explanation or the fix fails.
 
-“Implement #42 and open a PR” uses `build` then `open-pr`. “Full stop on #42” implements, verifies, opens and follows the PR until ready for review. “Full send on #42” also authorizes the merge through the branch rules. Both continue in the same session. With an existing PR, start at `ready-pr`. See [Delivery through a pull request](../plugins/dev/skills/core/build/references/pr-delivery.md).
+“Implement #42 and open a PR” uses `build` then `open-pr`. [`full-stop`](../plugins/dev/skills/core/full-stop/SKILL.md) implements, verifies, opens, and follows the PR until ready for review. “Full send on #42” also authorizes the merge through the branch rules. Both continue in the same session. To follow an existing PR, start at `ready-pr`. See [Delivery through a pull request](../plugins/dev/skills/core/build/references/pr-delivery.md).
 
 A separate request for evidence on an existing candidate selects `prove`. Pass the SHA, actions and observed results into the PR. If the head changes while following the PR, `ready-pr` reruns the affected checks before marking it ready.
 

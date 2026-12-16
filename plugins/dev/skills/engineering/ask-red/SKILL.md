@@ -27,7 +27,7 @@ For a crash in a numbered issue, choose from the ticket and latest comments befo
 Use `prove` to reproduce behavior, `review-pr` for a consolidated review of the diff in chat, and
 `ready-pr` to follow checks or feedback through the requested PR state.
 Use `council` in the default Dev catalog when asked for a panel on a decision or PR. It reports which providers actually participated.
-For a new change requested through delivery, `build` continues through `open-pr` and `ready-pr`. For an existing PR, enter at `ready-pr`. “Full stop” ends ready for review. “Full send” includes merge when the verified head satisfies the branch rules.
+“Full stop” uses `full-stop` for an issue, change, or existing PR and ends ready for review. For other new changes requested through delivery, `build` continues through `open-pr` and `ready-pr`. For an existing PR, enter at `ready-pr`. “Full send” includes merge when the verified head satisfies the branch rules.
 The marketplace README links the flat catalog and standalone installation. The old
 single-entry `work` experiment is in quarantine. Route an explicit Work workflow
 request there only in a session where the operator installed that experiment.
