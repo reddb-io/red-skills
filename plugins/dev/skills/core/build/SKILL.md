@@ -1,7 +1,7 @@
 ---
 name: build
 working-mode: interactive
-description: "Implement an agreed change. When an issue specifies the correction for a crash, own it through reproduction, patch and regression check. Use for “apply the fix we agreed on” or a new change requested through delivery, such as “full stop on #42” or “full send this change”."
+description: "Implement an agreed change. When an issue specifies the correction for a crash, own it through reproduction, patch and regression check. Use for “apply the fix we agreed on” or a new change requested through delivery, such as “implement #42 and open a PR” or “full send this change”."
 ---
 
 # Implement a change

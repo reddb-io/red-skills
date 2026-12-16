@@ -13,6 +13,7 @@
     "./skills/core/review-pr",
     "./skills/core/council",
     "./skills/core/open-pr",
-    "./skills/core/ready-pr"
+    "./skills/core/ready-pr",
+    "./skills/core/full-stop"
   ]
 }

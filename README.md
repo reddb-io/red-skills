@@ -80,7 +80,7 @@ flowchart TD
 | Request | Endpoint |
 | --- | --- |
 | “Implement #42 and open a PR.” | A verified branch and an open PR. |
-| “Full stop on #42.” | Implement, verify, open or reuse the PR, then follow through until it is ready for your review. |
+| [“Full stop on #42.”](plugins/dev/skills/core/full-stop/SKILL.md) | Implement, verify, open or reuse the PR, then follow through until it is ready for your review. |
 | “Full send on #42.” | Follow through to merge once the verified head satisfies the repository's branch rules. |
 
 For a PR that already exists, start at `ready-pr`. The [delivery procedure](plugins/dev/skills/core/build/references/pr-delivery.md) explains how the skills hand off evidence and handle a moving head.

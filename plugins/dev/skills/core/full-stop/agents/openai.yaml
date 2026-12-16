@@ -1,0 +1,3 @@
+interface:
+  display_name: "Full Stop"
+  short_description: "Use when the user says \"full stop\" on a change, issue, or pull request. Continue through verification until the PR is ready for review."

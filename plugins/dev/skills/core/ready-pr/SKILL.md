@@ -1,7 +1,7 @@
 ---
 name: ready-pr
 working-mode: interactive
-description: "Use for an existing pull request when the user says “pick up this PR”, “follow it until it is ready”, “full stop on this PR”, “full send this PR” or “merge when green”. Carry it to the requested endpoint."
+description: "Use for an existing pull request when the user says “pick up this PR”, “follow it until it is ready”, “full send this PR” or “merge when green”. Carry it to the requested endpoint."
 ---
 
 # Follow a pull request
