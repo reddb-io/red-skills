@@ -22,9 +22,9 @@ and opening, reviewing and following a PR use `open-pr`, `review-pr` and
 `ready-pr` respectively. Product and architecture decisions, troubleshooting and checking an existing
 change use `decide`, `diagnose` and `prove`. A PR number alone does not choose the route.
 Use `design-system` for desktop and web screen blueprints, density, motion and component choices grounded in the current app. An agreed UI change stays in `build` through verification.
-Revisiting a past decision in the daily profile uses `decide`. Updating what was agreed for a ticket uses `issue`. Reserve the marketplace's `/adr-editor` for explicit maintenance of the legacy ADR collection.
+Revisiting a past decision in the daily profile uses `decide` to inspect the current implementation and test the open question. Updating what was agreed for a ticket uses `issue` to record intent and observable acceptance criteria. Reserve the marketplace's `/adr-editor` for explicit maintenance of the legacy ADR collection.
 For a crash in a numbered issue, choose from the ticket and latest comments before inspecting the implementation. An unexplained symptom or hypothesis calls for `diagnose`. An agreed correction stays in `build` through the regression check. Reopen investigation if the observed behavior contradicts the accepted explanation or the original failure persists.
-Use `prove` to reproduce behavior, `review-pr` for findings on the diff, and
+Use `prove` to reproduce behavior, `review-pr` for a consolidated review of the diff in chat, and
 `ready-pr` to follow checks or feedback through the requested PR state.
 An explicit request to convene the council on a decision or PR uses the optional
 `council` skill when installed. It reports which providers actually participated.

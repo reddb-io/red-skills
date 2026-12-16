@@ -6,10 +6,10 @@ description: "Use when the user wants to plan a change, choose between designs o
 
 # Plan a change
 
-Read the affected behavior and earlier decisions. Locate the choice that changes the user's experience. If the repository or a cheap, reversible prototype can settle a technical question, inspect or run it. Bring the maintainer the product choice that remains, with the practical consequence of each alternative.
+Start at the affected entry point. Trace the code, active configuration and callers, and exercise the current behavior when practical. Locate the choice that changes the user's experience. Use a small disposable prototype to settle a technical uncertainty. Bring the maintainer the remaining product choice and the practical consequence of each option.
 
-When revisiting a choice, recover the original reason from the issue, PR or historical ADR. Check whether its premise still holds for the affected consumers. Distinguish the current agreement from what the code already implements.
+When revisiting a choice, use the issue, PR or historical ADR to recover intent and rationale. Check whether the premise still holds in the current implementation. Treat the operative code, runtime configuration and observed behavior as the evidence for what the product does today.
 
-If asked to record an agreed change, write the new decision once. A task decision belongs in its issue. A rule shared across tasks belongs in the existing contract or guide its consumers consult. Put the scope, reason and any rollout boundary there. A record-only request ends with that edit. Keep unaffected tickets and accurate historical records intact. Only if an old document actively misdirects readers, add a link there to the current source. Creating a successor ADR is optional when the user explicitly wants one.
+When the decision must survive implementation, identify where names, types, schemas, constraints or tests can express and verify it. Treat a plan as a proposal until the change runs. Keep the plan in the conversation. If asked to record the agreement for tracked work, update the existing issue with the scope and observable acceptance criteria. Create or edit architecture records only for an explicit documentation task.
 
 Deliver a decision or a plan with the smallest demonstrable slice, how to observe its result, and dependencies that actually constrain the order. A discussion can end with an open question. Draft or publish issues when the user also asks for tickets.
