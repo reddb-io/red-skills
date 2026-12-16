@@ -1,7 +1,7 @@
 ---
 name: diagnose
 working-mode: interactive
-description: "Find the cause of an unexplained failure. Use for “parou de abrir, dá um jeito?” or “track down this regression” when the issue still needs investigation, or when fresh evidence contradicts the accepted explanation."
+description: "Find the cause of an unexplained failure. Use for “the app stopped opening, can you fix it?” or “track down this regression” when the issue still needs investigation, or when fresh evidence contradicts the accepted explanation."
 ---
 
 # Diagnose a failure

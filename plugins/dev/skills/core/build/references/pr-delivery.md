@@ -2,9 +2,9 @@
 
 Use when the request includes implementation and following the resulting PR through to a specific delivery state.
 
-- “Full stop”, “implementa e deixa o PR pronto pra eu revisar” or “build it and get the PR ready” ends at ready for review.
-- “Full send”, “implementa e faz o merge quando passar” or “ship this through merge” includes merge through the repository’s normal branch rules.
-- “Implementa e abre um PR” ends with the PR opened. “Como está o PR?” asks for status.
+- “Full stop” or “build it and get the PR ready for my review” ends at ready for review.
+- “Full send” or “implement this and merge it once the checks pass” includes merge through the repository’s normal branch rules.
+- “Implement this and open a PR” ends with the PR opened. “What is the status of the PR?” asks for status.
 
 Read the issue and latest maintainer decisions. If a PR already exists for this work, continue it through `ready-pr` and preserve contributor credit. If the requested fix still has an open cause, reproduce and investigate through `diagnose`; once the cause supports a fix, carry the result through the requested PR endpoint.
 

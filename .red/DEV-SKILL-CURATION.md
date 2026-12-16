@@ -4,7 +4,7 @@ The [daily catalog](../skills/README.md) lists the skills installed by the [Dev 
 
 ## What we adapted
 
-Take “pega a #42 e resolve esse crash”. Read the issue for the agreed behavior, exercise the interface where it fails, and carry the evidence to the endpoint the user asked for. The same three influences apply when planning or reviewing a change.
+Take “fix the crash in #42”. Read the issue for the agreed behavior, exercise the interface where it fails, and carry the evidence to the endpoint the user asked for. The same three influences apply when planning or reviewing a change.
 
 | Source | Choice in Red Skills |
 | --- | --- |

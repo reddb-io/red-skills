@@ -4,22 +4,22 @@ The Dev plugin installs the skills below. Pick a skill by the outcome you want. 
 
 | What you say | Skill | Where it stops |
 | --- | --- | --- |
-| “Essa decisão antiga ainda faz sentido?” | [decide](../plugins/dev/skills/core/decide/SKILL.md) | A choice tested against current code or a disposable prototype, or the question only the maintainer can settle. |
-| “Registra isso na #42” | [issue](../plugins/dev/skills/core/issue/SKILL.md) | The existing issue reflects the agreement and acceptance criteria. Asking for a draft keeps it in chat. |
-| “Aplica a correção combinada na #42” | [build](../plugins/dev/skills/core/build/SKILL.md) | The change on the branch, exercised against the issue's acceptance criteria. |
-| “Descobre por que trava quando reabre” | [diagnose](../plugins/dev/skills/core/diagnose/SKILL.md) | A reproduced cause, or a verified correction when a fix was requested. |
-| “Qual componente usar para filtrar a tabela e o gráfico por período?” | [design-system](../plugins/dev/skills/core/design-system/SKILL.md) | A screen blueprint or component choice checked against the app’s installed API, plus any gaps. |
-| “Disseram que corrigiram. Confere no app?” | [prove](../plugins/dev/skills/core/prove/SKILL.md) | An observation from the affected interface on the candidate, including what still fails. |
-| “Chama o council pra essa decisão” | [council](../plugins/dev/skills/core/council/SKILL.md) | Independent assessments and the actual providers that participated. |
-| “Revisa o diff desse PR contra a issue” | [review-pr](../plugins/dev/skills/core/review-pr/SKILL.md) | One review in chat with code and check evidence. Added explanatory source comments require a fix. |
-| “Sobe esse branch e abre o PR” | [open-pr](../plugins/dev/skills/core/open-pr/SKILL.md) | The new or existing PR URL, linked issue and verification evidence. |
-| “Acompanha esse PR até ficar pronto pra eu revisar” | [ready-pr](../plugins/dev/skills/core/ready-pr/SKILL.md) | The requested state of checks, feedback and readiness. Merging takes an explicit request. |
+| “Does this earlier decision still make sense?” | [decide](../plugins/dev/skills/core/decide/SKILL.md) | A choice tested against current code or a disposable prototype, or the question only the maintainer can settle. |
+| “Record this in #42” | [issue](../plugins/dev/skills/core/issue/SKILL.md) | The existing issue reflects the agreement and acceptance criteria. Asking for a draft keeps it in chat. |
+| “Apply the fix agreed in #42” | [build](../plugins/dev/skills/core/build/SKILL.md) | The change on the branch, exercised against the issue's acceptance criteria. |
+| “Find out why it freezes on reopening” | [diagnose](../plugins/dev/skills/core/diagnose/SKILL.md) | A reproduced cause, or a verified correction when a fix was requested. |
+| “Which component should filter the table and chart by date range?” | [design-system](../plugins/dev/skills/core/design-system/SKILL.md) | A screen blueprint or component choice checked against the app’s installed API, plus any gaps. |
+| “They say the fix is in. Can you check it in the app?” | [prove](../plugins/dev/skills/core/prove/SKILL.md) | An observation from the affected interface on the candidate, including what still fails. |
+| “Run council on this decision” | [council](../plugins/dev/skills/core/council/SKILL.md) | Independent assessments and the actual providers that participated. |
+| “Review this PR diff against the issue” | [review-pr](../plugins/dev/skills/core/review-pr/SKILL.md) | One review in chat with code and check evidence. Added explanatory source comments require a fix. |
+| “Push this branch and open a PR” | [open-pr](../plugins/dev/skills/core/open-pr/SKILL.md) | The new or existing PR URL, linked issue and verification evidence. |
+| “Follow this PR until it is ready for my review” | [ready-pr](../plugins/dev/skills/core/ready-pr/SKILL.md) | The requested state of checks, feedback and readiness. Merging takes an explicit request. |
 
-For **“pega a #42 e resolve esse crash”**, read the issue and latest comments first. An agreed correction selects `build` through the regression check. A symptom or an unconfirmed hypothesis selects `diagnose`. Reopen the investigation if the reproduction contradicts the accepted explanation or the fix fails. Projects using this convention can put this short instruction in `AGENTS.md`:
+For **“fix the crash in #42”**, read the issue and latest comments first. An agreed correction selects `build` through the regression check. A symptom or an unconfirmed hypothesis selects `diagnose`. Reopen the investigation if the reproduction contradicts the accepted explanation or the fix fails. Projects using this convention can put this short instruction in `AGENTS.md`:
 
-> Em tarefas de uma issue, leia o texto e os comentários antes de explorar o código. Carregue a skill da etapa atual. Para um crash com correção já escolhida na issue, use `build` até verificar o resultado. Se a issue traz apenas o sintoma, passos para reproduzir ou uma hipótese, use `diagnose` até resolver o pedido. Só reabra a investigação se a reprodução contrariar a explicação aceita ou se a correção falhar.
+> For issue work, read the issue and its comments before exploring the code. Load the skill for the current task. When the issue specifies the agreed fix for a crash, use `build` through verification. When it provides symptoms, reproduction steps, or an unconfirmed hypothesis, use `diagnose`. Reopen the investigation if reproduction contradicts the accepted explanation or the fix fails.
 
-“Implementa a #42 e abre um PR” uses `build` then `open-pr`. “Full stop na #42” implements, verifies, opens and follows the PR until ready for review. “Full send na #42” also authorizes the merge through the branch rules. Both continue in the same session. With an existing PR, start at `ready-pr`. See [Delivery through a pull request](../plugins/dev/skills/core/build/references/pr-delivery.md).
+“Implement #42 and open a PR” uses `build` then `open-pr`. “Full stop on #42” implements, verifies, opens and follows the PR until ready for review. “Full send on #42” also authorizes the merge through the branch rules. Both continue in the same session. With an existing PR, start at `ready-pr`. See [Delivery through a pull request](../plugins/dev/skills/core/build/references/pr-delivery.md).
 
 A separate request for evidence on an existing candidate selects `prove`. Pass the SHA, actions and observed results into the PR. If the head changes while following the PR, `ready-pr` reruns the affected checks before marking it ready.
 

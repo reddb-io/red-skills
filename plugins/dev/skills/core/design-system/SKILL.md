@@ -36,7 +36,7 @@ Resolve links relative to this skill. If a host exposes only `SKILL.md`, follow 
    ```
 
 3. Check the manifest, lockfile or vendored receipt for the installed version, renderer and selected modules. Check the actual exports and types, including any local wrapper. A catalog entry alone cannot prove availability.
-4. Search by task before guessing a component name. Try both “filtro por período” and “date range”. Compare candidates, then read the chosen API and one example for the target renderer. Use the project's documented CLI or local docs.
+4. Search by task before guessing a component name. Try both “date range filter” and “start and end dates”. Compare candidates, then read the chosen API and one example for the target renderer. Use the project's documented CLI or local docs.
 
 If an authorized design system MCP is already configured, inspect its read-only tools and resources. Confirm which app and version it covers. Search installed components by intent, compare alternatives, look up only the relevant properties and request the matching example for the same task and renderer. Treat a catalog-only connection as reference material.
 

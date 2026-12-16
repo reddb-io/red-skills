@@ -1,7 +1,7 @@
 ---
 name: decide
 working-mode: interactive
-description: "Use when the user wants to plan a change, choose between designs or revisit an earlier decision, e.g. “vamos discutir essa ideia”, “desafia esse plano”, “essa decisão ainda faz sentido?” or “rethink our original design”."
+description: "Use when the user wants to plan a change, choose between designs or revisit an earlier decision, e.g. “let's discuss this idea”, “challenge this plan” or “does this earlier decision still make sense?”"
 ---
 
 # Plan a change

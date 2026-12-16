@@ -1,7 +1,7 @@
 ---
 name: prove
 working-mode: interactive
-description: "Use when the user wants evidence that existing behavior or a candidate works, e.g. “só confirma se resolveu”, “testa esse fluxo” or “verify the fix”."
+description: "Use when the user wants evidence that existing behavior or a candidate works, e.g. “check whether the fix worked”, “test this flow” or “verify the fix”."
 ---
 
 # Verify behavior
