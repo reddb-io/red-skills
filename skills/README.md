@@ -24,6 +24,8 @@ For **“fix the crash in #42”**, read the issue and latest comments first. An
 
 A separate request for evidence on an existing candidate selects `prove`. Pass the SHA, actions and observed results into the PR. If the head changes while following the PR, `ready-pr` reruns the affected checks before marking it ready.
 
+On the first `council` request, the agent shows the available models and reasoning efforts, then saves your choices in `~/.red/council.yml`. Say “configure council” to update them. A full panel uses three providers. If a provider is unavailable, Council offers to continue with the available reviewers as a partial panel.
+
 ## How Dev handles decisions and reviews
 
 Current code and the configuration it consumes are the source of truth for implemented behavior. Tests and fresh runs check that behavior. An issue records the requested outcome. Conversation, PR history and existing ADRs can explain why a choice was made. Daily planning stays in the conversation and uses code or a disposable prototype to answer technical questions. A requested issue records only the outcome and how to verify it.
