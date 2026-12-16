@@ -1,0 +1,3 @@
+interface:
+  display_name: "Council"
+  short_description: "Convene an independent panel when the user asks \"chama o council pra essa decisão\", \"pede um parecer de vários modelos nesse PR\" or \"run council on this PR\"."

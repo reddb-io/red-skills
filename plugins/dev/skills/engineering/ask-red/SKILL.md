@@ -22,12 +22,12 @@ and opening, reviewing and following a PR use `open-pr`, `review-pr` and
 `ready-pr` respectively. Product and architecture decisions, troubleshooting and checking an existing
 change use `decide`, `diagnose` and `prove`. A PR number alone does not choose the route.
 Use `design-system` for desktop and web screen blueprints, density, motion and component choices grounded in the current app. An agreed UI change stays in `build` through verification.
-Revisiting a past decision in the daily profile uses `decide` to inspect the current implementation and test the open question. Updating what was agreed for a ticket uses `issue` to record intent and observable acceptance criteria. Reserve the marketplace's `/adr-editor` for explicit maintenance of the legacy ADR collection.
+Use `decide` to challenge a plan or revisit a choice. Inspect the current implementation first, then ask the remaining decisions in rounds with a recommendation. Updating what was agreed for a ticket uses `issue` to record intent and observable acceptance criteria. Reserve the marketplace's `/adr-editor` for explicit maintenance of the legacy ADR collection.
 For a crash in a numbered issue, choose from the ticket and latest comments before inspecting the implementation. An unexplained symptom or hypothesis calls for `diagnose`. An agreed correction stays in `build` through the regression check. Reopen investigation if the observed behavior contradicts the accepted explanation or the original failure persists.
 Use `prove` to reproduce behavior, `review-pr` for a consolidated review of the diff in chat, and
 `ready-pr` to follow checks or feedback through the requested PR state.
-An explicit request to convene the council on a decision or PR uses the optional
-`council` skill when installed. It reports which providers actually participated.
+Use `council` in the default Dev catalog when asked for a panel on a decision or PR. It reports which providers actually participated.
+For a new change requested through delivery, `build` continues through `open-pr` and `ready-pr`. For an existing PR, enter at `ready-pr`. “Full stop” ends ready for review. “Full send” includes merge when the verified head satisfies the branch rules.
 The marketplace README links the flat catalog and standalone installation. The old
 single-entry `work` experiment is in quarantine. Route an explicit Work workflow
 request there only in a session where the operator installed that experiment.

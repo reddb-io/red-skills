@@ -1,6 +1,6 @@
 # Choosing the Dev skills
 
-The [daily catalog](../skills/README.md) lists the skills installed by the [Dev manifest](../plugins/dev/.claude-plugin/plugin.json). [Council](../plugins/dev/optional/council/SKILL.md) adds one explicit request for independent opinions. The [Redskilled compatibility catalog](../plugins/dev/redskilled-skills.json) supplies the released 50 to Workers and the explicit operator profile.
+The [daily catalog](../skills/README.md) lists the skills installed by the [Dev manifest](../plugins/dev/.claude-plugin/plugin.json). [Council](../plugins/dev/skills/core/council/SKILL.md) is installed with Dev and takes explicit requests for independent opinions. The [Redskilled compatibility catalog](../plugins/dev/redskilled-skills.json) supplies the released 50 to Workers and the explicit operator profile.
 
 ## What we adapted
 
@@ -10,7 +10,7 @@ Take “pega a #42 e resolve esse crash”. Read the issue for the agreed behavi
 | --- | --- |
 | [Matt Pocock’s engineering skills](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering) | Use the team’s domain language to make decisions and slice GitHub issues into independently demonstrable changes. |
 | [Lauren Tan (@poteto), pstack](https://github.com/cursor/plugins/tree/main/pstack) | Settle technical questions with a prototype, preserve rules in code and executable checks, and substantiate review findings. Red Dev adopts these practices in its existing skills and requires removal of added explanatory source comments. |
-| [Theo Browne, tstack](https://github.com/t3dotgg/tstack/tree/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills) | Put phrases people say into descriptions. Preserve the distinction between asking for findings, publishing a PR and following it to readiness. Convene a council only when requested and identify its actual participants. |
+| [Theo Browne, tstack](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414/skills) | Put phrases people say into descriptions. Preserve the distinction between asking for findings, publishing a PR and following it to readiness. Convene a council when requested and identify its actual participants. Adapt full stop and full send as two endpoints of the existing build and PR workflow. |
 
 The Pstack guide allows written plans on request and includes specific comment exceptions. Red Dev keeps planning in chat or the requested issue and preserves required legal notices and tool directives in source. [Pstack design guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md) · [No comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md) · [Comment Sicko](https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md) · [Interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md)
 
@@ -20,7 +20,7 @@ This inventory covers the 50 entries in the preceding Dev manifest and the four 
 
 | Previous entries | Destination and reason |
 | --- | --- |
-| `start`, `reflect` | Fold the questions that affect scope or behavior into `decide`. Ask the maintainer when their answer would actually change the plan. |
+| `start`, `reflect` | Use `decide` to research the facts, then bring the choices that change the plan to the maintainer in rounds with a recommendation. Keep dependent choices for a later round and use existing ADRs as history. |
 | `to-spec`, `to-tickets`, `report-bug` | Use `issue` for a GitHub deliverable. Keep the observable symptom, acceptance criteria, independent slices and real blockers. A formal spec remains available to queue operators. |
 | `implement`, `tdd` | Use `build` for the agreed slice. Preserve the regression or test-first loop where it helps. Adopting a branch into the queue remains a separate operation. |
 | `diagnose` | Keep the name for unexplained failures. The daily skill stops investigating once the evidence supports a cause and fulfills the fix if requested. |
