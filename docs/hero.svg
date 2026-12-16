@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 372" width="1200" height="372" role="img" aria-labelledby="title description">
+  <title id="title">RedSkills by RedDB</title>
+  <desc id="description">The RedDB workflow for coding agents. A commit graph connects intent, implementation, verification, and delivery.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#15151d"/>
+      <stop offset="1" stop-color="#080a10"/>
+    </linearGradient>
+    <radialGradient id="accent">
+      <stop stop-color="#ff2056" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#ff2056" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#f0f6fc" stroke-opacity=".035"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="372" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="372" fill="url(#background)"/>
+    <rect width="1200" height="372" fill="url(#grid)"/>
+    <ellipse cx="189" cy="324" rx="457" ry="260" fill="url(#accent)"/>
+    <ellipse cx="1134" cy="68" rx="265" ry="222" fill="url(#accent)"/>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="371" rx="19.5" fill="none" stroke="#30323f"/>
+
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="65" y="66" width="5" height="24" rx="2.5" fill="#ff2056"/>
+    <text x="83" y="85" fill="#ff7995" font-size="23" font-weight="650" letter-spacing=".5">RedDB</text>
+    <text x="61" y="179" fill="#f7f8fc" font-size="93" font-weight="750" letter-spacing="-5">RedSkills</text>
+    <text x="66" y="237" fill="#cdd0dd" font-size="29" font-weight="500">A development workflow for coding agents</text>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
+    <path d="M718 87V285" fill="none" stroke="#343749" stroke-width="3" stroke-linecap="round"/>
+    <path d="M718 105C718 131 760 131 760 158V216C760 244 718 248 718 275" fill="none" stroke="#ff426f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="718" cy="105" r="8" fill="#181b27" stroke="#a3a8bc" stroke-width="2"/>
+    <circle cx="760" cy="160" r="8" fill="#291624" stroke="#ff6889" stroke-width="2"/>
+    <circle cx="760" cy="216" r="8" fill="#291624" stroke="#ff6889" stroke-width="2"/>
+    <circle cx="718" cy="275" r="12" fill="#ff426f"/>
+    <path d="m713 275 3.5 3.5 6-7" fill="none" stroke="#0d1017" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <g font-size="22" fill="#e3e5f0">
+      <text x="799" y="112">Decide the change</text>
+      <text x="799" y="167">Build the agreed slice</text>
+      <text x="799" y="223">Verify the candidate</text>
+      <text x="799" y="282" fill="#ffa3b7">Deliver the verified PR</text>
+    </g>
+  </g>
+</svg>
