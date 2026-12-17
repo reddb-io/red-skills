@@ -1,0 +1,3 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "Give a read-only briefing on existing work when the user says \"catch me up\", \"what did I miss on this PR\" or \"is this branch still needed\". Check what changed and recommend whether to continue, rework or drop it."

@@ -15,6 +15,7 @@ The Dev plugin installs the skills below. Pick a skill by the outcome you want. 
 | “Push this branch and open a PR” | [open-pr](../plugins/dev/skills/core/open-pr/SKILL.md) | The new or existing PR URL, linked issue and verification evidence. |
 | “Follow this PR until it is ready for my review” | [ready-pr](../plugins/dev/skills/core/ready-pr/SKILL.md) | The requested state of checks, feedback and readiness. Merging takes an explicit request. |
 | “Full stop on #42” | [full-stop](../plugins/dev/skills/core/full-stop/SKILL.md) | A verified pull request ready for the maintainer to review. |
+| “Catch me up on #42” | [catch-up](../plugins/dev/skills/core/catch-up/SKILL.md) | A read-only briefing on existing work and a recommendation grounded in the current default branch. |
 
 For **“fix the crash in #42”**, read the issue and latest comments first. An agreed correction selects `build` through the regression check. A symptom or an unconfirmed hypothesis selects `diagnose`. Reopen the investigation if the reproduction contradicts the accepted explanation or the fix fails. Projects using this convention can put this short instruction in `AGENTS.md`:
 
