@@ -26,6 +26,7 @@ Use `decide` to challenge a plan or revisit a choice. Inspect the current implem
 For a crash in a numbered issue, choose from the ticket and latest comments before inspecting the implementation. An unexplained symptom or hypothesis calls for `diagnose`. An agreed correction stays in `build` through the regression check. Reopen investigation if the observed behavior contradicts the accepted explanation or the original failure persists.
 Use `prove` to reproduce behavior, `review-pr` for a consolidated review of the diff in chat, and
 `ready-pr` to follow checks or feedback through the requested PR state.
+Use `catch-up` when asked what changed on existing work or whether it is still needed. It gives a read-only briefing and a recommendation based on the live issue, PR and current default branch.
 Use `council` in the default Dev catalog to configure participants and reasoning effort or convene a panel on a decision or PR. It saves preferences in `~/.red/council.yml` and reports which providers actually participated.
 “Full stop” uses `full-stop` for an issue, change, or existing PR and ends ready for review. For other new changes requested through delivery, `build` continues through `open-pr` and `ready-pr`. For an existing PR, enter at `ready-pr`. “Full send” includes merge when the verified head satisfies the branch rules.
 The marketplace README links the flat catalog and standalone installation. The old

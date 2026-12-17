@@ -67,6 +67,7 @@ flowchart TD
 | “Run council on this PR.” | [`council`](plugins/dev/skills/core/council/SKILL.md) | An independent panel on the same candidate, with the actual models and providers identified. |
 | “Open a PR for this change.” | [`open-pr`](plugins/dev/skills/core/open-pr/SKILL.md) | A PR linked to the work, with verification tied to the full SHA. |
 | “Follow this PR until it is ready.” | [`ready-pr`](plugins/dev/skills/core/ready-pr/SKILL.md) | Checks, feedback, and readiness on the current head. |
+| “Catch me up on #42.” | [`catch-up`](plugins/dev/skills/core/catch-up/SKILL.md) | What changed while you were away, whether the work still matters, and the next action. |
 
 ### How RedDB works
 
@@ -83,7 +84,7 @@ flowchart TD
 | [“Full stop on #42.”](plugins/dev/skills/core/full-stop/SKILL.md) | Implement, verify, open or reuse the PR, then follow through until it is ready for your review. |
 | “Full send on #42.” | Follow through to merge once the verified head satisfies the repository's branch rules. |
 
-For a PR that already exists, start at `ready-pr`. The [delivery procedure](plugins/dev/skills/core/build/references/pr-delivery.md) explains how the skills hand off evidence and handle a moving head.
+To carry an existing PR through delivery, start at `ready-pr`. The [delivery procedure](plugins/dev/skills/core/build/references/pr-delivery.md) explains how the skills hand off evidence and handle a moving head.
 
 ---
 
