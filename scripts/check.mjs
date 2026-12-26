@@ -26,6 +26,12 @@ async function checkGeneratedFiles() {
     if (!existsSync(file) || (await readText(file)) !== content) {
       problems.push(`${path}: out of date, run node scripts/manifests.mjs`);
     }
+    if (path.endsWith("/.gemini-plugin/plugin.json")) {
+      const manifest = JSON.parse(content);
+      if ("interface" in manifest || !manifest.displayName) {
+        problems.push(`${path}: Antigravity expects a top-level displayName and ignores interface`);
+      }
+    }
   }
 }
 

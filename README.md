@@ -121,6 +121,14 @@ codex plugin add dev@red-skills
 
 You can also select **RedSkills Dev** from the registered marketplace in the Codex desktop app. Open a fresh session after installation. If you previously copied a skill by hand, remove that copy so it is not listed twice.
 
+**Antigravity**
+
+Download the Dev ZIP from the [latest release](https://github.com/reddb-io/red-skills/releases/latest), extract it and run `agy plugin install` with the extracted directory. The release also includes an [Antigravity catalog](https://github.com/reddb-io/red-skills/releases/latest/download/marketplace.json) with the archive URL and SHA-256 checksum.
+
+**OpenCode and RedCode**
+
+Copy the skill directories inside `skills/core/` from the extracted Dev ZIP to `~/.config/opencode/skills/` for OpenCode or the `skills/` directory under the config path shown by `redcode debug paths` for RedCode. Keep each skill's references alongside its `SKILL.md`. Start a fresh session.
+
 ## Marketplace
 
 | Plugin | Purpose |

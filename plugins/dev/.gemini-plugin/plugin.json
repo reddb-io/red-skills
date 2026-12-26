@@ -1,6 +1,6 @@
 {
   "name": "dev",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "description": "Decide, track issues, build, diagnose, design UI, model 3D assets, verify changes, review diffs, convene a council and manage pull requests.",
   "author": {
     "name": "reddb.io",
@@ -19,25 +19,5 @@
   "skills": [
     "./skills/core/"
   ],
-  "interface": {
-    "displayName": "RedSkills Dev",
-    "shortDescription": "Decide, track issues, build, diagnose, design UI, model 3D assets, verify changes, review diffs, convene a council and manage pull requests.",
-    "longDescription": "Decide, track issues, build, diagnose, design UI, model 3D assets, verify changes, review diffs, convene a council and manage pull requests.",
-    "developerName": "reddb.io",
-    "category": "Developer Tools",
-    "capabilities": [
-      "Interactive",
-      "Read",
-      "Write",
-      "Shell"
-    ],
-    "websiteURL": "https://github.com/reddb-io/red-skills",
-    "defaultPrompt": [
-      "Use $decide when this workspace needs it.",
-      "Use $issue when this workspace needs it.",
-      "Use $build when this workspace needs it.",
-      "Use $diagnose when this workspace needs it."
-    ],
-    "brandColor": "#D92D20"
-  }
+  "displayName": "RedSkills Dev"
 }
