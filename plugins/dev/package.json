@@ -1,6 +1,6 @@
 {
   "name": "@reddb-io/red-skills-dev",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "private": true,
   "description": "Decide, track issues, build, diagnose, design UI, model 3D assets, verify changes, review diffs, convene a council and manage pull requests.",
   "license": "Apache-2.0",

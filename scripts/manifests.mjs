@@ -76,7 +76,10 @@ const codexPlugin = (plugin) =>
     hooks: plugin.hooks?.replace("claude.hooks.json", "codex.hooks.json"),
   });
 
-const geminiPlugin = (plugin) => hostPlugin(plugin, { hostKeywords: ["gemini-cli"] });
+function geminiPlugin(plugin) {
+  const { interface: ui, ...manifest } = hostPlugin(plugin, { hostKeywords: ["gemini-cli"] });
+  return { ...manifest, displayName: ui.displayName };
+}
 
 const piPackage = (plugin) => ({
   name: `@reddb-io/red-skills-${plugin.name}`,

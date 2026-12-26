@@ -17,6 +17,12 @@ The Claude manifests and the skill frontmatter are the source. `scripts/manifest
 
 Before proposing a new or changed description, try the request it should catch and the nearest request it should leave alone, each in a fresh session.
 
+## Package Dev for a release
+
+From the verified release commit, run `node scripts/package-dev.mjs`. It packages the committed Dev plugin and writes a ZIP and a matching Antigravity `marketplace.json` to `dist/`. The catalog points to the ZIP on the release tag for the plugin version. Upload the pair together. The repository's local marketplace paths are for source checkouts.
+
+Run `agy plugin validate plugins/dev --strict` and validate the ZIP with the same flag before publication. After publication, run `agy plugin validate dist/marketplace.json --strict` to check the hosted archive and its checksum.
+
 ## Continuous integration
 
 `quick-checks.yml` is the only workflow that runs automatically. Keep it under three minutes. Give anything heavier a `workflow_dispatch` trigger.
