@@ -1,0 +1,3 @@
+interface:
+  display_name: "Model 3D"
+  short_description: "Design, prototype or edit 3D models and scenes. Use for \"model this enclosure\", \"prototype a hinge\", \"make a 3D icon\" or \"create a GLB for the product viewer\"."

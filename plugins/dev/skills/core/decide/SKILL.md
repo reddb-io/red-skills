@@ -7,6 +7,8 @@ description: "Use when the user wants to plan a change, choose between designs o
 
 Start at the affected entry point. Trace the code, active configuration and callers, and exercise the current behavior when practical. Use the project's domain terms. Answer questions the repo can settle yourself. Use a small disposable prototype to settle a technical uncertainty when it will change the decision.
 
+If a choice depends on 3D geometry, use `model-3d` when installed to prototype just what separates the options. For example, compare lid clearance at the same opening angle. Report the measurement and keep the prototype disposable.
+
 ## Discuss open choices in rounds
 
 Ask only when the answer would change the outcome, scope, constraints, or order of the work. Gather the facts first. State the relevant evidence and tradeoffs once, above the round.

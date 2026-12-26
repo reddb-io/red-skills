@@ -9,6 +9,8 @@ Identify the task, the surface (desktop app, web app or public page) and the ren
 
 ## Start with the screen
 
+If the design calls for creating or changing a 3D asset, use `model-3d` when installed for that part. Keep layout, controls and accessible alternatives here. Styling a viewer around an existing asset needs no modeling.
+
 Read only the relevant blueprint. For a single control, skip the screen guides and check the local value, event, focus and error behavior. Each example uses synthetic data and works as guidance without a service or account.
 
 | User goal | Blueprint |

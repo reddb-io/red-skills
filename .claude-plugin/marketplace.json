@@ -8,7 +8,7 @@
     {
       "name": "dev",
       "source": "./plugins/dev",
-      "description": "Decide, track issues, build, diagnose, use a design system, verify changes, review diffs and manage pull requests."
+      "description": "Decide, track issues, build, diagnose, design UI, model 3D assets, verify changes, review diffs and manage pull requests."
     },
     {
       "name": "memory",

@@ -1,7 +1,7 @@
 {
   "name": "dev",
-  "version": "5.1.0",
-  "description": "Decide, track issues, build, diagnose, use a design system, verify changes, review diffs, convene a council and manage pull requests.",
+  "version": "5.2.0",
+  "description": "Decide, track issues, build, diagnose, design UI, model 3D assets, verify changes, review diffs, convene a council and manage pull requests.",
   "skills": [
     "./skills/core/decide",
     "./skills/core/issue",
@@ -9,6 +9,7 @@
     "./skills/core/diagnose",
     "./skills/core/improve-architecture",
     "./skills/core/design-system",
+    "./skills/core/model-3d",
     "./skills/core/prove",
     "./skills/core/review-pr",
     "./skills/core/council",

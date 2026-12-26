@@ -14,7 +14,7 @@
         "installation": "INSTALLED_BY_DEFAULT",
         "authentication": "ON_USE"
       },
-      "description": "Decide, track issues, build, diagnose, use a design system, verify changes, review diffs and manage pull requests.",
+      "description": "Decide, track issues, build, diagnose, design UI, model 3D assets, verify changes, review diffs and manage pull requests.",
       "category": "Developer Tools"
     },
     {

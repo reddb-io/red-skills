@@ -63,6 +63,7 @@ flowchart TD
 | “Find out why the app keeps closing.” | [`diagnose`](plugins/dev/skills/core/diagnose/SKILL.md) | The cause supported by a reproduction, plus the fix if requested. |
 | “How do we make this change easy?” | [`improve-architecture`](plugins/dev/skills/core/improve-architecture/SKILL.md) | Ranked places where a smaller interface could hide more of the complexity, with the one to do first. |
 | “Which component fits this screen?” | [`design-system`](plugins/dev/skills/core/design-system/SKILL.md) | A choice grounded in the app's components, tokens, and actual renderer. |
+| “Prototype a 3D enclosure for this board.” | [`model-3d`](plugins/dev/skills/core/model-3d/SKILL.md) | A model checked for fit using Sculta MCP when available or the project's modeling tools. |
 | “Check that the fix works in the app.” | [`prove`](plugins/dev/skills/core/prove/SKILL.md) | The candidate, the action, and what the app actually did. |
 | “Review this diff against the issue.” | [`review-pr`](plugins/dev/skills/core/review-pr/SKILL.md) | Consolidated findings tied to the candidate, with consequences and evidence. |
 | “Run council on this PR.” | [`council`](plugins/dev/skills/core/council/SKILL.md) | An independent panel on the same candidate, with the actual models and providers identified. |
