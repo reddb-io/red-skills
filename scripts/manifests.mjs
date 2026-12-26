@@ -8,7 +8,7 @@ const REPO_URL = `${OWNER_URL}/red-skills`;
 const LICENSE = "Apache-2.0";
 
 const titleCase = (name) =>
-  name.split(/[-_\s]+/).filter(Boolean).map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
+  name.split(/[-_\s]+/).filter(Boolean).map((word) => word === "3d" ? "3D" : word[0].toUpperCase() + word.slice(1)).join(" ");
 
 const plainText = (text) =>
   text

@@ -10,6 +10,7 @@ The Dev plugin installs the skills below. Pick a skill by the outcome you want. 
 | “Find out why it freezes on reopening” | [diagnose](../plugins/dev/skills/core/diagnose/SKILL.md) | A reproduced cause, or a verified correction when a fix was requested. |
 | “What is worth refactoring here?” | [improve-architecture](../plugins/dev/skills/core/improve-architecture/SKILL.md) | Ranked candidates for deeper modules with evidence, or the agreed interface for the one you pick. The source stays unchanged. |
 | “Which component should filter the table and chart by date range?” | [design-system](../plugins/dev/skills/core/design-system/SKILL.md) | A screen blueprint or component choice checked against the app’s installed API, plus any gaps. |
+| “Make a 3D model for this product viewer.” | [model-3d](../plugins/dev/skills/core/model-3d/SKILL.md) | A checked 3D asset or a measurement that answers a prototype question. |
 | “They say the fix is in. Can you check it in the app?” | [prove](../plugins/dev/skills/core/prove/SKILL.md) | An observation from the affected interface on the candidate, including what still fails. |
 | “Run council on this decision” | [council](../plugins/dev/skills/core/council/SKILL.md) | Independent assessments and the actual providers that participated. |
 | “Review this PR diff against the issue” | [review-pr](../plugins/dev/skills/core/review-pr/SKILL.md) | One review in chat with code and check evidence. Added explanatory source comments require a fix. |
@@ -40,6 +41,10 @@ Write source changes with clear names and structure. Use types, constraints or t
 Use [design-system](../plugins/dev/skills/core/design-system/SKILL.md) for the [application shell](../plugins/dev/skills/core/design-system/blueprints/application-shell.md), [dashboard](../plugins/dev/skills/core/design-system/blueprints/dashboard.md), [data explorer](../plugins/dev/skills/core/design-system/blueprints/data-explorer.md), [settings](../plugins/dev/skills/core/design-system/blueprints/settings.md), [forms](../plugins/dev/skills/core/design-system/blueprints/forms.md) or a [public product page](../plugins/dev/skills/core/design-system/blueprints/marketing.md). Each blueprint includes a scenario contributors can reproduce without private services.
 
 Desktop apps and dashboards on either platform start at `tiny` or `compact`. Respect the user’s [density preference](../plugins/dev/skills/core/design-system/references/density.md). Use `compact` when no preference or dense product default is available.
+
+## 3D design and prototyping
+
+Ask for the model in your own words. When available, [model-3d](../plugins/dev/skills/core/model-3d/SKILL.md) prefers [Sculta MCP](../plugins/dev/skills/core/model-3d/references/sculta.md) for compatible work. Your tool choice takes precedence. Dev works without Sculta and does not install it. For a product viewer, `model-3d` handles the asset and `design-system` handles the controls.
 
 ## Install and explore
 
