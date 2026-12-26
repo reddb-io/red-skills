@@ -1,3 +1,0 @@
-interface:
-  display_name: "Verify"
-  short_description: "Use when the user needs browser evidence from a live app through Chrome DevTools Protocol, such as confirming a visible control, a console error or a network response with red-browser snapshots."

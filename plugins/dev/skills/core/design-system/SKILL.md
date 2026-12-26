@@ -1,7 +1,6 @@
 ---
 name: design-system
-working-mode: interactive
-description: "Choose and compose UI components, density and motion for desktop and web. Use for design system lookups, screen blueprints or UI reviews, e.g. 'monta um dashboard desktop' or 'qual componente usar aqui?'."
+description: "Choose and compose UI components, density and motion for desktop and web. Use for design system lookups, screen blueprints or UI reviews, e.g. “build a desktop dashboard” or “which component should I use here?”"
 ---
 
 # Use the project's design system

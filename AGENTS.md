@@ -1,13 +1,9 @@
-# RedSkills content repository
+# RedSkills
 
-Owns skills, agent instructions, references and declarative host/marketplace manifests.
-Software and every package publisher belong to `reddb-io/redskilled`.
+This repository owns the skills, agent instructions and references for coding agents, plus the manifests that publish them to each host.
 
-- Read `.red/REPOSITORY-SPLIT.md` for ownership and release coordination.
-- Read `.red/CONTEXT-MAP.md` for domain terminology; historical ADRs remain evidence.
-- Use isolated worktrees under `.red/tmp/worktrees/manual/`; preserve the primary checkout.
-- Validate content with the tools documented in `CONTRIBUTING.md` from Redskilled.
-- Route runtime bugs and implementations to `reddb-io/redskilled`; content issues stay here.
-- Update `plugins/dev/skills/engineering/ask-red/SKILL.md` when skill routes change.
-- Keep manifests declarative: invoke installed commands with arguments. Implement
-  their behavior, tests and validation tooling in Redskilled.
+- Write everything in English.
+- The code and the skills are the source of truth. Record decisions in the issue or PR.
+- Give a default Dev skill one outcome and a description made of phrases people say. Put it in `plugins/dev/skills/core/<name>/`.
+- Work in an isolated worktree and leave the primary checkout alone.
+- Follow `CONTRIBUTING.md` to regenerate the host files and check the result.

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "rs_dev": {
-      "command": "red-skills-redskilled-mcp",
-      "args": []
-    }
-  }
-}

@@ -61,17 +61,19 @@ flowchart TD
 | “Record what we agreed in #42.” | [`issue`](plugins/dev/skills/core/issue/SKILL.md) | The existing issue updated with the outcome and observable acceptance criteria. |
 | “Apply the fix agreed in #42.” | [`build`](plugins/dev/skills/core/build/SKILL.md) | The agreed change and a check through the affected entry point. |
 | “Find out why the app keeps closing.” | [`diagnose`](plugins/dev/skills/core/diagnose/SKILL.md) | The cause supported by a reproduction, plus the fix if requested. |
+| “How do we make this change easy?” | [`improve-architecture`](plugins/dev/skills/core/improve-architecture/SKILL.md) | Ranked places where a smaller interface could hide more of the complexity, with the one to do first. |
 | “Which component fits this screen?” | [`design-system`](plugins/dev/skills/core/design-system/SKILL.md) | A choice grounded in the app's components, tokens, and actual renderer. |
 | “Check that the fix works in the app.” | [`prove`](plugins/dev/skills/core/prove/SKILL.md) | The candidate, the action, and what the app actually did. |
 | “Review this diff against the issue.” | [`review-pr`](plugins/dev/skills/core/review-pr/SKILL.md) | Consolidated findings tied to the candidate, with consequences and evidence. |
 | “Run council on this PR.” | [`council`](plugins/dev/skills/core/council/SKILL.md) | An independent panel on the same candidate, with the actual models and providers identified. |
 | “Open a PR for this change.” | [`open-pr`](plugins/dev/skills/core/open-pr/SKILL.md) | A PR linked to the work, with verification tied to the full SHA. |
 | “Follow this PR until it is ready.” | [`ready-pr`](plugins/dev/skills/core/ready-pr/SKILL.md) | Checks, feedback, and readiness on the current head. |
-| “Catch me up on #42.” | [`catch-up`](plugins/dev/skills/core/catch-up/SKILL.md) | What changed while you were away, whether the work still matters, and the next action. |
+| “Catch me up on #42.” | [`catch-up`](plugins/dev/skills/core/catch-up/SKILL.md) | What changed while you were away, whether the work still matters, what waits on you, and the next action. |
+| “What can we learn from this session?” | [`retro`](plugins/dev/skills/core/retro/SKILL.md) | What went wrong, and the check that stops each problem from coming back. |
 
 ### How RedDB works
 
-- **Use the code to answer what exists today.** Trace the entry point, callers, and active configuration before asking. Keep planning in the conversation and tracked agreements in the issue. Use existing ADRs as read-only history.
+- **Use the code to answer what exists today.** Trace the entry point, callers, and active configuration before asking. Keep planning in the conversation and tracked agreements in the issue.
 - **Start new work from the current base.** Resume existing work at its actual PR head, with its authorship and context. Use a separate worktree when the current checkout has work in progress.
 - **Make the behavior evident in the code.** Use names, types, constraints, and focused tests. Review blocks added explanatory comments, prose docstrings, TODOs, and commented-out code. Preserve required legal notices and directions read by tooling. Review findings go in chat. Publish a recap in the PR description when requested.
 - **Carry the evidence with the commit.** Record the full tested SHA, the command or action, and the observed result. A head change sends the PR back through the affected checks before it can be marked ready. CI must belong to the current head.
@@ -82,7 +84,7 @@ flowchart TD
 | --- | --- |
 | “Implement #42 and open a PR.” | A verified branch and an open PR. |
 | [“Full stop on #42.”](plugins/dev/skills/core/full-stop/SKILL.md) | Implement, verify, open or reuse the PR, then follow through until it is ready for your review. |
-| “Full send on #42.” | Follow through to merge once the verified head satisfies the repository's branch rules. |
+| “Full send on #42.” | Follow through to merge once the verified head satisfies the repository's branch rules. A change with a high [blast radius](plugins/dev/skills/core/build/references/blast-radius.md) waits for your go-ahead. |
 
 To carry an existing PR through delivery, start at `ready-pr`. The [delivery procedure](plugins/dev/skills/core/build/references/pr-delivery.md) explains how the skills hand off evidence and handle a moving head.
 
@@ -102,8 +104,6 @@ Use the home directory of the environment running the session, including the Lin
 
 ### Install the marketplace
 
-To install `dev` as a plugin, check the [integration requirements](.red/REPOSITORY-SPLIT.md) before activating the marketplace.
-
 **Claude Code** (CLI or the Code tab in Claude Desktop)
 
 ```text
@@ -118,20 +118,7 @@ codex plugin marketplace add reddb-io/red-skills
 codex plugin add dev@red-skills
 ```
 
-You can also select **RedSkills Dev** from the registered marketplace in the Codex desktop app. Open a fresh session after installation. If you previously copied Council as a standalone skill, remove that copy to avoid duplicate discovery. See the [Dev catalog notes](.red/DEV-SKILL-CURATION.md) for existing installations.
-
-<details>
-<summary>Optional Claude Code status bar</summary>
-
-Daily Dev sessions in Claude Code and Codex ship with zero Dev hooks. When the status-line command is available on your PATH, add it to `.claude/settings.json` and start a fresh session.
-
-```json
-{"statusLine":{"type":"command","command":"red-skills-claude-statusline"}}
-```
-
-Example output is `Sonnet · api · ctx 27%`.
-
-</details>
+You can also select **RedSkills Dev** from the registered marketplace in the Codex desktop app. Open a fresh session after installation. If you previously copied a skill by hand, remove that copy so it is not listed twice.
 
 ## Marketplace
 
@@ -140,13 +127,10 @@ Example output is `Sonnet · api · ctx 27%`.
 | [`dev`](skills/README.md) | Engineering decisions, issues, implementation, verification, reviews, and PR delivery. |
 | [`memory`](plugins/memory/README.md) | Reusable engineering evidence, including validation results, reasoning attempts, and skill telemetry. |
 | [`brain`](plugins/brain/README.md) | Project-local knowledge, sources, connections, and cited answers. |
-| [`internal`](plugins/internal/README.md) | Maintainer tooling for this repository, enabled explicitly in project configuration. |
 
 ## Contribute
 
-RedSkills owns the skills, agent instructions, reference material, and declarative marketplace definitions.
-
-See the [contribution guide](CONTRIBUTING.md), the [repository split](.red/REPOSITORY-SPLIT.md), and the [marketplace index](plugins/README.md).
+See the [contribution guide](CONTRIBUTING.md) and the [marketplace index](plugins/README.md).
 
 [Apache-2.0](LICENSE) · [Attribution notices](NOTICE)
 

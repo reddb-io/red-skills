@@ -1,6 +1,6 @@
 # Migrating from `agent-memory-server` (AMS)
 
-The `memory` plugin is a local-first per-repo store. Redis's `agent-memory-server` is a hosted multi-tenant REST + MCP service. The two solve overlapping problems on opposite ends of the deployment spectrum, and there is **no wire compatibility** between them — by design (see [ADR 0005](../../../.red/adr/0005-memory-three-layer-reddb-architecture.md)).
+The `memory` plugin is a local-first per-repo store. Redis's `agent-memory-server` is a hosted multi-tenant REST + MCP service. The two solve overlapping problems on opposite ends of the deployment spectrum, and there is **no wire compatibility** between them — by design.
 
 Migration is a **one-shot offline import** of an AMS JSON dump into the local graph, plus a manual review of what features in AMS do not map across.
 

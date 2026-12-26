@@ -1,5 +1,0 @@
-interface:
-  display_name: "Daily Review"
-  short_description: "Use when the operator requests the daily or weekly RedSkills activity report. The current runtime does not serve either period."
-policy:
-  allow_implicit_invocation: false

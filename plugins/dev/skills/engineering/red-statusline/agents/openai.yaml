@@ -1,5 +1,0 @@
-interface:
-  display_name: "Red Statusline"
-  short_description: "Inspect or configure the compact Claude Code status bar, the optional operator fleet panel, or a native Codex footer when explicitly requested."
-policy:
-  allow_implicit_invocation: false

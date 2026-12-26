@@ -1,6 +1,6 @@
 {
   "name": "dev",
-  "version": "5.0.2",
+  "version": "5.1.0",
   "description": "Decide, track issues, build, diagnose, use a design system, verify changes, review diffs, convene a council and manage pull requests.",
   "author": {
     "name": "reddb.io",
@@ -19,7 +19,6 @@
   "skills": [
     "./skills/core/"
   ],
-  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "RedSkills Dev",
     "shortDescription": "Decide, track issues, build, diagnose, use a design system, verify changes, review diffs, convene a council and manage pull requests.",

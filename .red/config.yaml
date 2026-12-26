@@ -1,7 +1,0 @@
-plugins:
-  dev:
-    enabled: true
-    lock:
-      primary-branch: true
-rsp:
-  enabled: false

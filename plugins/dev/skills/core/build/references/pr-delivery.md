@@ -9,7 +9,7 @@ Use when the request includes implementation and following the resulting PR thro
 Read the issue and latest maintainer decisions. If a PR already exists for this work, continue it through `ready-pr` and preserve contributor credit. If the requested fix still has an open cause, reproduce and investigate through `diagnose`; once the cause supports a fix, carry the result through the requested PR endpoint.
 
 1. Implement in the appropriate branch or worktree. Verify the user-facing scenario and record the full SHA, exact checks and observations using `prove`'s format.
-2. Review the candidate against intent and its diff. Fix confirmed in-scope findings and rerun affected checks. Use the installed `council` when the user asks for a panel.
+2. Review the candidate against intent, its diff and its [blast radius](blast-radius.md). Fix confirmed in-scope findings and rerun affected checks. Use the installed `council` when the user asks for a panel.
 3. Open or reuse the PR with `open-pr`. Keep the Verification section attached to the tested commit.
 4. Continue with `ready-pr` to handle checks and applicable feedback. Recheck the head before readiness or merge and rerun affected checks whenever it changes. Stop at the requested endpoint or report the concrete external blocker and the latest verified SHA.
 

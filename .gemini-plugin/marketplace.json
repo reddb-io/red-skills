@@ -45,19 +45,6 @@
       },
       "description": "reddb.io brain plugin - project-local RedDB knowledge repository for freeform captures, typed artifacts, graph connections, and human-facing recall.",
       "category": "Developer Tools"
-    },
-    {
-      "name": "internal",
-      "source": {
-        "source": "local",
-        "path": "./plugins/internal"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "description": "reddb.io internal plugin - maintainer-only skills for operating the red-skills repository.",
-      "category": "Developer Tools"
     }
   ]
 }

@@ -1,6 +1,5 @@
 ---
 name: council
-working-mode: interactive
 description: "Convene an independent panel when the user asks “call a council on this decision”, “get a multi-model review of this PR” or “run council on this PR”. Use “configure council” to choose participants and reasoning effort."
 ---
 
