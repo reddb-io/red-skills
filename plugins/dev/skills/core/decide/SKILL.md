@@ -1,6 +1,5 @@
 ---
 name: decide
-working-mode: interactive
 description: "Use when the user wants to plan a change, choose between designs or revisit an earlier decision, e.g. “let's discuss this idea”, “challenge this plan” or “does this earlier decision still make sense?”"
 ---
 
@@ -16,6 +15,6 @@ Ask the unresolved choices whose prerequisites are already settled. A single cho
 
 When revisiting a choice, use the issue, PR or historical ADR to recover intent and rationale. Check whether the premise still holds in the current implementation. Treat the operative code, runtime configuration and observed behavior as the evidence for what the product does today.
 
-When the decision must survive implementation, identify where names, types, schemas, constraints or tests can express and verify it. Treat a plan as a proposal until the change runs. Keep the plan in the conversation. If asked to record the agreement for tracked work, update the existing issue with the scope and observable acceptance criteria. Use existing ADRs as read-only history in this workflow. Route an explicit request to maintain them to the separate documentation workflow.
+When the decision must survive implementation, identify where names, types, schemas, constraints or tests can express and verify it. Treat a plan as a proposal until the change runs. Keep the plan in the conversation. If asked to record the agreement for tracked work, update the existing issue with the scope and observable acceptance criteria. Treat any existing ADRs as read-only history.
 
 When a choice still needs the maintainer after inspection, end the response with the numbered round and wait for their answer. Reassess the remaining choices before asking again. Once the choices are settled, deliver the smallest demonstrable plan, how to observe its result, and dependencies that constrain the order. Draft or publish issues when the user also asks for tickets.

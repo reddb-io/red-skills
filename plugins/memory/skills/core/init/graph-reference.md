@@ -35,6 +35,5 @@ graph:
 ## Graph storage internals
 
 Graph writes go through RedDB's multi-model DML (`INSERT … NODE/EDGE`), not
-table inserts, and dedupe lives in a KV index — see ADR 0007 for the engine
-constraints. The store is the embedded `file://` RedDB; the SDK spawns the
+table inserts, and dedupe lives in a KV index. The store is the embedded `file://` RedDB; the SDK spawns the
 bundled `red` binary out-of-process, so there is no service to run.

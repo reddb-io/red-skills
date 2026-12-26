@@ -1,6 +1,5 @@
 ---
 name: context-status
-working-mode: interactive
 description: Report the project context stack posture without mutating anything. Use when checking whether agent rules, domain docs, ADRs, Memory graph/telemetry, and LLM Wiki are ready before a large task or self-improvement loop.
 ---
 
@@ -40,9 +39,8 @@ This command must not initialize Memory, ingest a graph, create Wiki files, upda
 
 ## DOs / DON'Ts
 
-- ✅ Run before large changes, `/afk` waves, onboarding, or Skill curation.
+- ✅ Run before large changes, onboarding, or Skill curation.
 - ✅ Treat a low score as a reason to gather context, not as a failure.
-- ✅ Pair with `/context` from the `dev` plugin for the full context stack loop.
 - ❌ Do not auto-ingest when graph freshness is stale; recommend `memory ingest . --root .` instead.
 - ❌ Do not auto-enable hooks, MCP, graph mode, telemetry, or Wiki state from this diagnostic.
 

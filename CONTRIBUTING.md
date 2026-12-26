@@ -1,27 +1,26 @@
 # Contributing
 
-Edit content here and software in the sibling `redskilled` repository. Keep scripts,
-hooks, installers, generators, tests and release automation implementations there.
-Manifests here may declare commands and arguments, but may not embed shell programs.
+## Change a skill
 
-From a sibling Redskilled checkout, validate a candidate without building the runtime:
+1. Edit or add `plugins/<plugin>/skills/core/<name>/SKILL.md`. The frontmatter needs a `name` that matches the directory and a `description` with phrases people would say. Keep the body short and move detail into `references/`.
+2. For a new skill, add its path to `plugins/<plugin>/.claude-plugin/plugin.json`. For Dev, also add a row to `README.md` and `skills/README.md`.
+3. Regenerate the files for the other hosts, then check everything:
 
 ```sh
-node scripts/check-skills-boundary.mjs ../red-skills
-node scripts/generate-codex-manifests.mjs --root ../red-skills --check
-node scripts/generate-gemini-manifests.mjs --root ../red-skills --check
-node scripts/generate-pi-manifests.mjs --root ../red-skills --check
+node scripts/manifests.mjs
+node scripts/check.mjs
 ```
 
-Omit `--check` to regenerate manifests after editing the canonical Claude manifests.
-Run these against the actual content worktree path when using isolated worktrees.
-CI calls the same tools through a commit-pinned Redskilled reusable workflow.
+The Claude manifests and the skill frontmatter are the source. `scripts/manifests.mjs` writes the Codex, Gemini and Pi files from them, so edit those only through their source.
 
-For a new runtime capability, first publish the compatible Redskilled runtime, then
-update `runtime.toon` and the content declarations. Coordinate both PRs with links.
-A content-only change does not require a daemon version bump. Redskilled publishes
-Pi/npm content packages from its pinned skills revision.
+`scripts/check.mjs` confirms that generated files are current, every skill is declared, names match directories, local links work, the text has no obvious Portuguese and only one workflow runs automatically.
 
-Use fully qualified issue references across repositories. Preserve historical ADR
-links; new software decisions belong to Redskilled. Keep the ask-red coverage
-inventory current whenever a skill route changes.
+Before proposing a new or changed description, try the request it should catch and the nearest request it should leave alone, each in a fresh session.
+
+## Continuous integration
+
+`quick-checks.yml` is the only workflow that runs automatically. Keep it under three minutes. Give anything heavier a `workflow_dispatch` trigger.
+
+## Credit
+
+When a skill adapts someone's work, link the exact version at the end of the file and add the license to `NOTICE` when text was reused.

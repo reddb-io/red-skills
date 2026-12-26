@@ -1,6 +1,5 @@
 ---
 name: wiki-init
-working-mode: interactive
 description: Bootstrap the LLM Wiki pattern in a repo — create `.red/wiki/` layout, write `.red/agents/wiki.md` schema, gitignore wiki artifacts, register a `### Wiki` entry under `## Agent skills` in CLAUDE.md/AGENTS.md. Run once per repo before using `/wiki`. Re-run only to reset.
 disable-model-invocation: true
 ---
@@ -93,7 +92,7 @@ If `.gitignore` doesn't exist, create it. If the line already exists (same prefi
 
 **Update CLAUDE.md/AGENTS.md:**
 
-Pick rules identical to `red-setup`:
+Pick the file:
 - If `CLAUDE.md` exists, edit it.
 - Else if `AGENTS.md` exists, edit it.
 - If neither exists, ask which one to create.

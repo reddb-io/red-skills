@@ -1,6 +1,5 @@
 ---
 name: skills-status
-working-mode: interactive
 description: Diagnose Skill telemetry status and recent Skill usage events. Use when checking whether self-improvement telemetry is enabled, whether skills are being observed, or before running the report-only Skill curator. Graph mode with `--skill-telemetry` provides full output; all other states explain what is missing.
 ---
 
@@ -35,12 +34,12 @@ Do not treat non-enabled states as errors; this command is a diagnostic and exit
 node "${CLAUDE_PLUGIN_ROOT}/scripts/bootstrap.mjs" curate skills
 ```
 
-- If there are archive candidates and the user wants to act, use the `dev` plugin's `/curate` workflow. The Memory plugin's curator is report-only.
+- The curator is report-only. If there are archive candidates and the user wants to act, confirm each one before archiving it.
 - If events are empty, tell the user telemetry is enabled but no skill use has been observed yet.
 
 ## DOs / DON'Ts
 
-- ✅ Run before `/curate` so you know whether telemetry is collecting evidence.
+- ✅ Run before curating skills so you know whether telemetry is collecting evidence.
 - ✅ Keep default output focused on Curatable skills; use `--all` for bundled read-only skills.
 - ❌ Do not mutate skills from this command.
 - ❌ Do not infer skill quality from one failure; use curator thresholds and human review.

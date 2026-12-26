@@ -1,6 +1,5 @@
 ---
 name: wiki
-working-mode: interactive
 description: Operate the LLM Wiki — ingest a source (URL or file), query the wiki and optionally file the answer back as a page, or lint for contradictions/orphans/stale claims. Requires `/wiki-init` to have run. Use when ingesting a doc, asking a question against the knowledge base, or checking the wiki for contradictions and orphans.
 ---
 
@@ -146,7 +145,7 @@ Append to log: `## [date] lint — orphans: N, stale: N, contradictions: N, stub
 
 ## References
 
-- [LLM Wiki — Karpathy gist](./REFERENCES.md#karpathy-llm-wiki) — origin of the pattern.
+- [LLM Wiki — Karpathy gist](./REFERENCES.md#karpathy--llm-wiki) — origin of the pattern.
 - [Memex — Vannevar Bush, 1945](./REFERENCES.md#memex) — proto-LLM-wiki.
 - [Tolkien Gateway](./REFERENCES.md#tolkien-gateway) — example of incremental human wiki.
 - [qmd](./REFERENCES.md#qmd) — local search engine for md, optional.

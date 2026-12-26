@@ -24,4 +24,7 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - uses: reddb-io/redskilled/.github/actions/content-quick-check@1c55a22e28bd0e1ff51fccbb3ae0abafa54e647a
+      - name: Check changed whitespace
+        run: git diff --check HEAD^ HEAD
+      - name: Check skills and manifests
+        run: node scripts/check.mjs

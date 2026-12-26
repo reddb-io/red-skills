@@ -1,6 +1,5 @@
 ---
 name: init
-working-mode: interactive
 description: One-time setup wizard for the memory plugin. Asks what storage to use and writes the per-project memory config. Two modes ship today — markdown-only (plain notes, no engine) and graph (governed operational memory over a per-project RedDB store). Hooks are optional in graph mode; MCP/read surfaces come with graph mode. Use when the user installs the memory plugin and wants to turn memory on, or says "memory init", "set up memory", "initialize memory".
 disable-model-invocation: true
 ---
@@ -16,7 +15,7 @@ disable-model-invocation: true
 `${CLAUDE_PLUGIN_ROOT}/scripts/bootstrap.mjs` ships with the plugin and resolves
 the runtime on first use — it downloads the bundled CLI (`memory-cli.mjs`) plus
 the native `red` engine into `~/.cache/reddb-memory/<version>/` and verifies
-their checksums (ADR 0029). There is nothing to build or `pnpm install`; the
+their checksums. There is nothing to build or `pnpm install`; the
 first command below just pays a one-time download (needs network). Every command
 in these skills runs through the bootstrap, which delegates to the fetched CLI.
 
@@ -92,7 +91,7 @@ per-project config.
 
 ## Plugin dependency
 
-The `memory` plugin requires the `dev` plugin (it builds on dev's processes —
-`/afk`, `/triage`, `/diagnose`). Install `dev` first.
+The `memory` plugin requires the `dev` plugin (it supports dev's
+`decide`, `issue` and `diagnose`). Install `dev` first.
 
 </supporting-info>

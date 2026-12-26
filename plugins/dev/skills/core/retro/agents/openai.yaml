@@ -1,0 +1,3 @@
+interface:
+  display_name: "Retro"
+  short_description: "Look back at finished work and turn what went wrong into a check that stops it from happening again. Use for \"what can we learn from this session?\", \"why did we miss this bug?\" or \"make sure this doesnt happen again\"."

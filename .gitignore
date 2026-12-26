@@ -1,47 +1,13 @@
-# Claude Code local state
 .claude/
-# Worktrees a host CLI mints for itself (`--worktree`). Registered with git, so
-# the parent status hides them — until one is pruned with its directory left in
-# place and hundreds of MB become stageable.
 .muse/
-
-# Per-repo agent ephemera (never committed)
-.red/wiki/
-**/.red/tmp/
-
-# Memory plugin — per-project graph store + session pointer (local state, like node_modules)
-.red/memory/graph.rdb*
-.red/memory/sessions/
-.red/memory/incompat-bak/
-
-# Brain plugin — per-project RedDB runtime store + caches + session pointer (local state)
-.red/brain/
-/apps/rsp/.red/
-
-# Node
-node_modules/
-
-# Turbo build cache (regenerated locally; never committed)
-.turbo/
-**/.turbo/
-
-# OS
 .DS_Store
-
-# Per-plugin build outputs — shipped as GitHub Release assets, fetched dynamically (ADR 0034)
+node_modules/
 dist/
-
-# VSCode extension bundle — rebuilt by `pnpm -C apps/vscode-extension-red-skills build`,
-# packed into the gitignored dist/*.vsix, never committed.
-apps/*/out/
-
-# vitest cache
-.vite/
-
-# nested per-skill local state (session pointers)
-**/.red/memory/sessions/
-
-# sandcastle runtime scratch (ADR 0033)
-.sandcastle/
-.red/tmp/
+**/.red/tmp/
 .red/state/
+.red/researches/
+.red/wiki/
+.red/brain/
+.red/memory/graph.rdb*
+.red/memory/incompat-bak/
+**/.red/memory/sessions/

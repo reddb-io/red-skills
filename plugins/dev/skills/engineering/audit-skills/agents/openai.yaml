@@ -1,5 +1,0 @@
-interface:
-  display_name: "Audit Skills"
-  short_description: "Use when the operator invokes /audit-skills to request the catalog quality scorecard. The current runtime does not serve this report."
-policy:
-  allow_implicit_invocation: false

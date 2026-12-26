@@ -10,14 +10,14 @@ identity details, long-lived human preferences, and other human-facing context
 belong in Brain artifacts under `.red/brain/*`.
 
 It **lives on top of the `dev` plugin** and is meant to improve dev's processes
-(`/afk` recall, `/triage` dedup, `/diagnose` root-cause history, `/zoom-out`
-orientation). Installing `memory` requires `dev`.
+(earlier decisions for `decide`, duplicate checks for `issue`, root-cause history
+for `diagnose`). Installing `memory` requires `dev`.
 
 > **Runtime model.** The implementation now lives in `apps/plugin-memory/`
 > (monorepo `domains/` layout); only the plugin *definition* (hooks, skills,
 > docs) stays under `plugins/memory/`. The built runtime ships as a GitHub
-> Release bundle (ADR 0034), not as committed `dist/` output. Examples below
-> invoke the published bins — `memory` (CLI, including the `/curate` workflow)
+> Release bundle, not as committed `dist/` output. Examples below
+> invoke the published bins — `memory` (CLI)
 > and `memory-mcp` (MCP stdio server) — instead of the old
 > `node plugins/memory/dist/cli.js …` paths, which no longer exist.
 
@@ -98,7 +98,7 @@ memory recall "cache TTL"
 That path writes plain notes under `.red/memory/notes/` and gives agents a
 best-effort recall surface with no RedDB engine, hooks, MCP server, telemetry,
 or provider key. It is a low-risk way to make durable facts searchable before a
-later `/afk`, `/triage`, or `/diagnose` session.
+later `decide`, `issue`, or `diagnose` session.
 
 Use graph mode when you want governed operational memory rather than plain
 notes: graph recall, provenance, supersession/conflict edges, context packs,
@@ -114,7 +114,7 @@ memory store-evidence \
   --intent validation \
   --observer claude-smoke-runner
 memory claim-check "API cache TTL is 300 seconds." --json
-memory readiness "prepare an AFK fix for cache expiry" --json
+memory readiness "prepare a fix for cache expiry" --json
 memory handoff "cache expiry" --json
 memory context-pack "diagnose flaky cache expiry tests"
 memory recall "cache TTL"
@@ -445,13 +445,12 @@ transcripts.
   (`--include-superseded` returns the full chain). Vector projections can
   contribute when explicitly ready, but they are not the source of truth. RedDB runs out-of-process from the
   SDK's bundled binary — no service to manage. Graph writes use multi-model DML
-  and KV-backed dedupe; see [ADR 0007](../../.red/adr/0007-reddb-graph-writes-via-multi-model-dml.md).
+  and KV-backed dedupe.
 
 **markdown-only keeps all hooks off** — nothing can auto-fire, there is no
 engine to recall from or index into. **graph mode** can opt into the four
 auto-firing hooks below; they default off and are turned on at `memory init`.
-The `dev` plugin soft-uses Memory for `/afk`, `/triage`, `/diagnose`, and
-`/zoom-out` when it is initialized; absence or failure degrades to the original
+Dev work can draw on Memory when it is initialized; absence or failure degrades to the original
 workflow instead of becoming a hard dependency.
 
 ## Dev workflow participation
@@ -462,10 +461,9 @@ the current repo before acting on it.
 
 | Dev workflow | How Memory participates | Graceful degradation |
 |--------------|-------------------------|----------------------|
-| `/afk` | Recalls issue and brief terms before planning so an inner agent can see prior decisions, known dead ends, or successful attempt history. Graph mode can also record terminal AFK attempts as operational evidence for later analysis. | Missing, markdown-only, empty, stale, or failing Memory never blocks the issue; the agent proceeds from the handoff and current files. |
-| `/triage` | Recalls issue symptoms and product terms to dedupe against known bugs, shipped decisions, or prior out-of-scope calls before recommending labels. | No hit means only "nothing stored"; triage continues from the issue body, comments, labels, and repo context. |
-| `/diagnose` | Recalls previous root causes for the symptom area before hypothesis ranking, then a completed diagnosis can be stored as root-cause history. | If recall is unavailable, diagnosis still follows reproduce -> minimize -> hypothesize -> instrument -> fix -> regression-test. |
-| `/zoom-out` | Uses recall and graph reads for map-first orientation, structural impact, and observed AFK attempt history when graph mode is ready. | It remains read-only and falls back to ordinary code exploration; it may recommend `/memory:ingest` only as a future improvement when indexing would materially help. |
+| `decide` | Recalls prior decisions and known dead ends before options are compared. | Missing, stale or failing Memory never blocks the work; the agent proceeds from the current code. |
+| `issue` | Recalls symptoms and product terms to spot a known bug or an earlier decision. | No hit means only "nothing stored"; continue from the issue and the repo. |
+| `diagnose` | Recalls previous root causes for the symptom area, and can store the confirmed cause afterwards. | Diagnosis still starts from a reproduction. |
 
 ## Auto-firing hooks (graph mode, opt-in)
 
@@ -637,10 +635,6 @@ mechanism fires first:
    when the manifest is enabled the same path applies. When it is not, the
    first `memory` CLI or MCP call to fire a hook ensures a session: it honours
    `$MEMORY_SESSION_ID` if the harness exports one, otherwise mints a UUID.
-3. **AFK worker spawn** — the `/afk` orchestrator writes a fresh UUID into the
-   worktree's `.red/memory/sessions/current` immediately after `git worktree
-   add`, so each parallel worker starts with an isolated working-memory scope
-   even before any hook fires.
 
 Inspect and reset the file from the CLI:
 
@@ -877,7 +871,7 @@ memory bench recall \
 
 The bench is fully in-process and deterministic — same corpus + queries on the
 same git ref yields byte-equal results (the test suite asserts this with zero
-tolerance). Latest results: [`bench/results/2026-05-26-recall.md`](./bench/results/2026-05-26-recall.md).
+tolerance). Latest results: `bench/results/2026-05-26-recall.md`.
 
 ## Hot-read latency bench (vs AMS)
 
@@ -894,10 +888,10 @@ memory bench latency \
 ```
 
 Workload shape and tolerance live in
-[`bench/latency/README.md`](./bench/latency/README.md). The test suite asserts
+`bench/latency/README.md`. The test suite asserts
 the architectural invariant (`p99(ams) >= p99(ours)`) rather than absolute
 numbers, because wall-clock percentiles vary with host noise. Latest results:
-[`bench/results/2026-05-26-latency.md`](./bench/results/2026-05-26-latency.md).
+`bench/results/2026-05-26-latency.md`.
 
 ## Readiness envelope
 
@@ -1072,11 +1066,11 @@ pnpm --dir apps/plugin-memory typecheck         # tsc --noEmit
 pnpm --dir apps/plugin-memory build             # tsc → dist/
 ```
 
-`test` is the AFK feedback gate: in-process tests only, run with file
-parallelism so it stays well under the AFK timeout. The process-spawning
+`test` is the fast gate: in-process tests only, run with file
+parallelism. The process-spawning
 real-server / real-CLI tests and the latency benchmark live in the
 `test:integration` project (see `vitest.suites.ts`) — run them explicitly or in
-CI, not in the AFK loop, since they flake under CPU contention.
+CI, since they flake under CPU contention.
 
 The TS workspace is self-contained under `plugins/memory/`; the red-skills root
 stays build-free.

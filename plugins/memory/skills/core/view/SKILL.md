@@ -1,6 +1,5 @@
 ---
 name: view
-working-mode: interactive
 description: Open the project Memory graph in red-ui (the visual cluster/query/collections workspace) by pointing the red-ui MCP App at the local RedDB store, falling back to the browser Workbench in terminal hosts. Use when the user wants to SEE the memory graph, clusters, or collections visually rather than recall text.
 disable-model-invocation: true
 ---
@@ -50,7 +49,7 @@ MCP Apps (SEP-1865) render a server-provided `ui://` HTML resource inside a sand
 
 ### connectionUrl forms
 
-- **File path** (e.g. the resolved `.red/memory/graph.rdb`) — red-ui spawns its own `red server` for the file (ADR-0006 single-writer flock; read-only if the Memory engine holds it).
+- **File path** (e.g. the resolved `.red/memory/graph.rdb`) — red-ui spawns its own `red server` for the file (single-writer lock; read-only if the Memory engine holds it).
 - **HTTP URL** (e.g. `http://localhost:5055`) — if a `red`/`memory serve` process is already serving the store, pass its URL directly.
 
 ### red-ui views
