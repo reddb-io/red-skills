@@ -5,6 +5,7 @@ The Dev plugin installs the skills below. Pick a skill by the outcome you want. 
 | What you say | Skill | Where it stops |
 | --- | --- | --- |
 | “Does this earlier decision still make sense?” | [decide](../plugins/dev/skills/core/decide/SKILL.md) | A choice tested against current code or a disposable prototype, or the question only the maintainer can settle. |
+| “How do I use a System One model for triage?” | [system-one](../plugins/dev/skills/core/system-one/SKILL.md) | A question the model can answer, the policy that uses the answer and cases to test. |
 | “Record this in #42” | [issue](../plugins/dev/skills/core/issue/SKILL.md) | The existing issue reflects the agreement and acceptance criteria. Asking for a draft keeps it in chat. |
 | “Apply the fix agreed in #42” | [build](../plugins/dev/skills/core/build/SKILL.md) | The change on the branch, exercised against the issue's acceptance criteria. |
 | “Find out why it freezes on reopening” | [diagnose](../plugins/dev/skills/core/diagnose/SKILL.md) | A reproduced cause, or a verified correction when a fix was requested. |
@@ -35,6 +36,12 @@ On the first `council` request, the agent shows the available models and reasoni
 Current code and the configuration it consumes are the source of truth for implemented behavior. Tests and fresh runs check that behavior. An issue records the requested outcome. Conversation and PR history can explain why a choice was made. Daily planning stays in the conversation and uses code or a disposable prototype to answer technical questions. A requested issue records only the outcome and how to verify it.
 
 Write source changes with clear names and structure. Use types, constraints or tests to carry rules the program must uphold. Explanatory comments, prose docstrings, TODOs and commented-out code are review blockers. Preserve required legal notices and tool directives. Review findings go in chat with file and line references. If asked to publish a review summary, put it in the PR description.
+
+## System One decision models
+
+Use [system-one](../plugins/dev/skills/core/system-one/SKILL.md) when an application needs to interpret text or images before taking an action. For example, Jev can estimate whether a report describes missing saved work. Your code sets the threshold for priority triage and handles uncertainty and outages.
+
+The [TypeSafe walkthrough](../plugins/dev/skills/core/system-one/references/typesafe.md) includes a runnable offline policy, optional installation commands and a server-side SDK example. Use `decide` for engineering tradeoffs such as choosing a storage engine.
 
 ## Desktop and web UI
 

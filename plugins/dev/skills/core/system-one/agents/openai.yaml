@@ -1,0 +1,3 @@
+interface:
+  display_name: "System One"
+  short_description: "Design or explain runtime decisions using System One models such as TypeSafe Jev. Use for \"could a decision model replace these keyword rules?\", \"how do I route tickets with TypeSafe?\" or \"when should the app defer to a person?\""

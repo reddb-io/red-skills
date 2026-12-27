@@ -58,6 +58,7 @@ flowchart TD
 | When you say | Dev reaches for | What comes back |
 | --- | --- | --- |
 | “Challenge this plan.” | [`decide`](plugins/dev/skills/core/decide/SKILL.md) | Code and configuration first. Any choice that still changes the plan comes in a numbered round with a recommendation. |
+| “Could a System One model replace these keyword rules?” | [`system-one`](plugins/dev/skills/core/system-one/SKILL.md) | A typed question, the application's decision rules and an [offline TypeSafe example](plugins/dev/skills/core/system-one/references/typesafe.md). |
 | “Record what we agreed in #42.” | [`issue`](plugins/dev/skills/core/issue/SKILL.md) | The existing issue updated with the outcome and observable acceptance criteria. |
 | “Apply the fix agreed in #42.” | [`build`](plugins/dev/skills/core/build/SKILL.md) | The agreed change and a check through the affected entry point. |
 | “Find out why the app keeps closing.” | [`diagnose`](plugins/dev/skills/core/diagnose/SKILL.md) | The cause supported by a reproduction, plus the fix if requested. |
@@ -71,6 +72,12 @@ flowchart TD
 | “Follow this PR until it is ready.” | [`ready-pr`](plugins/dev/skills/core/ready-pr/SKILL.md) | Checks, feedback, and readiness on the current head. |
 | “Catch me up on #42.” | [`catch-up`](plugins/dev/skills/core/catch-up/SKILL.md) | What changed while you were away, whether the work still matters, what waits on you, and the next action. |
 | “What can we learn from this session?” | [`retro`](plugins/dev/skills/core/retro/SKILL.md) | What went wrong, and the check that stops each problem from coming back. |
+
+### How to use a System One model
+
+Try asking “Our issue router flags every mention of deleting a file. Could a decision model recognize reports of lost work instead?” The model estimates whether the author describes losing saved work. The application uses that probability to choose a queue and sends uncertain cases to a reviewer.
+
+The [TypeSafe walkthrough](plugins/dev/skills/core/system-one/references/typesafe.md) shows how to test that policy offline, install the optional TypeSafe skill and connect Jev through the JavaScript SDK.
 
 ### How RedDB works
 
