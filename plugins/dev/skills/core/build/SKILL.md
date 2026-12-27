@@ -11,6 +11,8 @@ For UI changes, use `design-system` when installed to check the app's existing c
 
 When the change needs new or edited 3D geometry, use `model-3d` when installed. Load the result in the target renderer and exercise the interaction that depends on it.
 
+For a System One integration, use `system-one` when installed to define the model's question and exercise the application's policy for uncertain answers and failed calls.
+
 For an approved bug fix, use this procedure through verification. Reproduce the reported failure when practical, apply the chosen correction and rerun the same case alongside the behavior to preserve. Reopen the cause only if fresh evidence contradicts the issue’s explanation or the fix leaves the original failure in place. For a feature, implement the agreed slice and exercise the user’s entry point. Review the resulting diff against the criteria and report the evidence.
 
 Judge the [blast radius](references/blast-radius.md) before editing and verify to match it. Write tests against the acceptance criteria, through the interface callers use. Change an existing test only when the agreed behavior changed, and say which one and why. Remove code the change leaves unused. Run the project's own lint, type and test commands before calling the work done.

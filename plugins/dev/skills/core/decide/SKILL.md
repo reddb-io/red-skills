@@ -9,6 +9,8 @@ Start at the affected entry point. Trace the code, active configuration and call
 
 If a choice depends on 3D geometry, use `model-3d` when installed to prototype just what separates the options. For example, compare lid clearance at the same opening angle. Report the measurement and keep the prototype disposable.
 
+When evaluating a decision model for an application's runtime behavior, use `system-one` when installed to compare a typed judgment with the current rule. Keep the engineering choice here.
+
 ## Discuss open choices in rounds
 
 Ask only when the answer would change the outcome, scope, constraints, or order of the work. Gather the facts first. State the relevant evidence and tradeoffs once, above the round.
